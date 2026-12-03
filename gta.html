@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grand Theft Auto - Widescreen patch (PC, DOS)</title>
+<meta name="description" content="This patch for &quot;Grand Theft Auto: Max Pack&quot; (GTA, London 1969 and London 1961 in one package with its own DOSBox launcher) adds widescreen and higher resolutions up to 1280x800 to the normal (software) mode. The city graphics stay the same size as at 800x600, so a higher resolution shows more of the city around the player. The camera can also be zoomed on the numeric keypad.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23a8400f'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='20' font-weight='700' text-anchor='middle' fill='white'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html">Hovnik<span>/</span>mods</a>
+<nav><a href="index.html#how">How to install</a></nav>
+</div></header>
+<main class="wrap">
+<a class="back" href="index.html">&larr; All mods</a>
+<div class="game-head">
+<h1>Grand Theft Auto</h1>
+<p class="sub">Widescreen patch (PC, DOS) &middot; Version 1.0 (December 2026) &middot; Author: Hovnik</p>
+<div class="tags"><span class="tag">Max Pack</span><span class="tag">DMA Design 1997-99</span><span class="tag">DOS</span></div>
+</div>
+<div class="intro"><p>This patch for &quot;Grand Theft Auto: Max Pack&quot; (GTA, London 1969 and London 1961 in one package with its own DOSBox launcher) adds widescreen and higher resolutions up to 1280x800 to the normal (software) mode. The city graphics stay the same size as at 800x600, so a higher resolution shows more of the city around the player. The camera can also be zoomed on the numeric keypad. It contains only the differences from the original files, so you must own the original game.</p></div>
+<div class="download"><a class="btn" href="files/GTA_MaxPack_patch_1.0.zip" download>Download <small>14 KB, v1.0</small></a><div class="meta">GTA_MaxPack_patch_1.0.zip &middot; SHA-256 <code>33219fbbb7be968987ef3656870383fd94d6877794ffe5cf09fa28646afcd188</code></div></div>
+
+<ul class="toc"><li><a href="#s1">Requirements</a></li><li><a href="#s2">Installation</a></li><li><a href="#s3">What the patch changes</a></li><li><a href="#s4">Credits</a></li><li><a href="#s5">Technical</a></li></ul>
+<div class="doc">
+<section id="s1"><h2>1. REQUIREMENTS</h2>
+<pre>- Grand Theft Auto: Max Pack v1.3 for Windows (pack by Toshiba-3, 2016),
+  with these files in its folder GTADOS:
+    GTA24.EXE     2,017,939 bytes, MD5 6ef76a841099853fd283d2b6f0e6bd48
+    gta24_uk.exe  1,793,515 bytes, MD5 edff541968e1ee14d7ab079e542f0835
+    Gta24_61.exe  1,794,119 bytes, MD5 56706d80a768e914fb01607fb293e0bf
+- Windows: nothing else. Linux / macOS: Python 3.
+- The game is started as usual with "Grand Theft Auto.exe" (the pack's
+  own DOSBox and settings). The patch was tested this way on Windows.</pre></section>
+<section id="s2"><h2>2. INSTALLATION</h2>
+<pre>1) Unzip the patch anywhere (not into the game folder).
+2) Run INSTALL_PATCH.bat and type the game folder - the folder with
+   "Grand Theft Auto.exe" and the folder GTADOS (or drag the folder onto
+   INSTALL_PATCH.bat with the mouse).
+3) Start the game as usual with "Grand Theft Auto.exe" and pick a game
+   in normal mode (option 1). It starts in 1280x720; F11 in the game
+   switches to the other resolutions.
+
+Linux / macOS:
+      python3 patch.py /path/to/game
+
+Uninstall: UNINSTALL_PATCH.bat (or python3 patch.py /path/to/game --undo).
+The patch keeps the original files in the game folder, in the subfolder
+"backup_before_patch", and uninstalling puts them back. Running the patch
+again does no harm. Saved games, scores and settings are not touched.</pre></section>
+<section id="s3"><h2>3. WHAT THE PATCH CHANGES</h2>
+<pre>- Changed are the normal-mode programs of all three games:
+      GTA           GTA24.EXE
+      London 1969   gta24_uk.exe
+      London 1961   Gta24_61.exe
+  The Glide (3dfx) versions are not changed: Glide 2 has no widescreen
+  modes.
+- These three programs now start with the switch -NOUNIVBE (set in
+  dosbox.conf), so the game uses DOSBox's own VESA modes instead of its
+  bundled UniVBE driver - that is what enables the widescreen
+  resolutions.
+- DOSBox memory is raised from 16 to 63 MB (memsize=63), so the large
+  widescreen resolutions have enough room for the screen buffer. If you
+  have set memsize to another value yourself, it is left as it is.
+- Only these start lines and the memsize line are changed, in
+  dosbox.conf and in GTADOS\DEFAULT.CON and GTADOS\DIRECT3D.CON (the
+  launcher copies one of them over dosbox.conf when you change the
+  options); your other settings in dosbox.conf are kept.
+- The in-game resolution menu (F11) offers 640x480, 1024x768, 1280x720,
+  1280x800 and 800x600 instead of the original 320x200, 320x240,
+  400x300, 512x384, 640x400, 640x480 and 800x600.
+- The game starts in 1280x720 (16-bit) by default; F11 still switches
+  resolutions. The intended resolution is 1280x720 (also up to 1280x800)
+  at 15/16-bit colour. 32-bit colour is offered only at 640x480 and
+  800x600: the larger 32-bit modes crashed the game.
+- The camera keeps the original 800x600 zoom: the city graphics have the
+  same size at every resolution and a higher resolution shows more of
+  the city around the player (1280x720: 480 pixels more in width and 120
+  more in height). The picture is not stretched.
+- Larger modes (1440x900 and up) were left out: the game froze or
+  crashed when it had to draw that much of the city at once.
+- Camera zoom: hold "-" on the numeric keypad to zoom the camera out and
+  "+" to zoom in. Zooming out a lot at 1280x720 or 1280x800 can freeze
+  the game.
+- 800x600 keeps its place in the list, so a saved setting still works.
+- If the game crashes after a resolution change, delete the player files
+  in the launcher ([4] Options &gt; [3]), as the Max Pack README says (this
+  also resets the scores).
+- Nothing else in the game is changed.</pre></section>
+<section id="s4"><h2>4. CREDITS</h2>
+<pre>- Original games: Grand Theft Auto, GTA London 1969 and GTA London 1961,
+  DMA Design / BMG Interactive / Rockstar Games, 1997-1999.
+- Grand Theft Auto: Max Pack: Toshiba-3, 2016.
+- Game modification: Hovnik.</pre></section>
+<section id="s5"><h2>5. TECHNICAL</h2>
+<pre>- Changed files: the three programs above, and in dosbox.conf,
+  GTADOS\DEFAULT.CON and GTADOS\DIRECT3D.CON the three start lines
+  "GTA24.EXE", "GTA24_UK.EXE" and "GTA24_61.EXE" (+ " -NOUNIVBE") and
+  the line "memsize=16" (-&gt; "memsize=63").
+- The game's resolution table (21 entries of 7 bytes, one group each for
+  15, 16 and 32-bit colour) is rewritten; the unused slots hold 512x384
+  or 640x400, modes DOSBox does not offer, so the game does not list
+  them.
+- In four camera functions the pixel scale is computed for an 800-pixel
+  wide screen instead of the real width, the visible area is widened by
+  width/800, and the "non-4:3 screen" flag is kept off, so the graphics
+  keep their size at every resolution.
+- At the start of a game the screen mode is set to table entry 9
+  (1280x720, 16-bit) instead of the first available one; this mode
+  needs the -NOUNIVBE switch above.
+- The key handler is extended: keypad "-" and "+" use the camera zoom
+  of the game's debug keys K and L, without the debug mode.
+- The patches of the programs are in BPS format (data\*.bps) and work
+  only with the original files (MD5 and CRC32 checks).
+- The .bps files also work in common tools (Floating IPS, Rom Patcher JS).</pre></section>
+</div>
+</main>
+<footer><div class="wrap">
+<p>Unofficial fan modifications by Hovnik. The downloads contain no original game files: you need your own copy of
+each game. All games, names and trademarks belong to their respective owners.</p>
+</div></footer>
+</body>
+</html>

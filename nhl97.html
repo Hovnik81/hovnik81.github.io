@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NHL Hockey 97 - Patch for NHL Hockey 95 (PC, DOS)</title>
+<meta name="description" content="This patch turns the original NHL Hockey 95 (EA Sports, 1994) into the 1996/97 season and adds dozens of changes to gameplay, goalies, AI, the league and the season simulation.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23a8400f'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='20' font-weight='700' text-anchor='middle' fill='white'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html">Hovnik<span>/</span>mods</a>
+<nav><a href="index.html#how">How to install</a></nav>
+</div></header>
+<main class="wrap">
+<a class="back" href="index.html">&larr; All mods</a>
+<div class="game-head">
+<h1>NHL Hockey 97</h1>
+<p class="sub">Patch for NHL Hockey 95 (PC, DOS) &middot; Version 1.0 (December 2026) &middot; Author: Hovnik</p>
+<div class="tags"><span class="tag">NHL Hockey 95</span><span class="tag">EA Sports 1994</span><span class="tag">DOS</span></div>
+</div>
+<div class="intro"><p>This patch turns the original NHL Hockey 95 (EA Sports, 1994) into the 1996/97 season and adds dozens of changes to gameplay, goalies, AI, the league and the season simulation. It contains only the differences from the original, so you must own the original game (the NHL Hockey 95 CD).</p></div>
+<div class="download"><a class="btn" href="files/NHL97_patch_1.0.zip" download>Download <small>8.7 MB, v1.0</small></a><div class="meta">NHL97_patch_1.0.zip &middot; SHA-256 <code>731efffa680d3036eb89c5c43f965b51c16e1fb194db3009e1f32f19df65260a</code></div></div>
+<div class="gallery"><figure><a href="img/nhl97/01.jpg"><img src="img/nhl97/01.jpg" alt="A goal with the scorer and assists" loading="lazy"></a><figcaption>A goal with the scorer and assists</figcaption></figure></div>
+<ul class="toc"><li><a href="#s1">Requirements</a></li><li><a href="#s2">Installation</a></li><li><a href="#s3">What the patch changes</a></li><li><a href="#s4">Credits</a></li><li><a href="#s5">Technical</a></li></ul>
+<div class="doc">
+<section id="s1"><h2>1. REQUIREMENTS</h2>
+<pre>- The original NHL Hockey 95 PC CD (or its ISO/BIN image).
+- DOSBox-X (<a href="https://dosbox-x.com">https://dosbox-x.com</a>). The 384x240 widescreen picture needs the
+  VESAMOED command, which only DOSBox-X has.
+  The patch was tested in DOSBox-X 2026.10.01 on Windows with the included
+  NHL97-dosbox-x.conf - the exact configuration used for testing (S3 SVGA,
+  16 MB, dynamic core, max cycles, Sound Blaster 16, xBRZ scaler). Other
+  emulators or plain DOSBox are not tested.
+- Windows: nothing else. Linux / macOS: Python 3.</pre></section>
+<section id="s2"><h2>2. INSTALLATION</h2>
+<pre>1) Install the game from the CD in DOSBox-X (INSTALL.EXE, full install),
+   e.g. into C:\GAMES\NHL95. Sound: Sound Blaster 16, port 220, IRQ 7,
+   DMA 1, HDMA 5.
+   Recommended: then also copy all other files from the CD root into the game
+   folder (the ones not there yet). The game then needs no CD - this is how it
+   was tested.
+2) Unzip the patch anywhere (not into the game folder).
+3) Run INSTALL_PATCH.bat and type the game folder (or drag the folder onto
+   INSTALL_PATCH.bat with the mouse).
+4) If the patch says that original files are missing, insert the CD (or on
+   Windows mount its image with a double-click) and run INSTALL_PATCH.bat
+   again. The patch finds the CD by itself. It changes nothing until all the
+   files it needs are available.
+5) Start DOSBox-X with the included NHL97-dosbox-x.conf (change only the
+   "mount c:" line at its end to your game folder), e.g.:
+      dosbox-x.exe -conf NHL97-dosbox-x.conf
+   Use this configuration as it is: the game was tested only with it.
+
+Linux / macOS:
+      python3 patch.py /path/to/game --cd /path/to/CD
+
+Uninstall: UNINSTALL_PATCH.bat (or python3 patch.py /path/to/game --undo).
+The patch keeps the original files in the game folder, in the subfolder
+"backup_before_patch", and uninstalling puts them back. Running the patch
+again does no harm: files that are already done are skipped.
+
+The patch does not change leagues in progress (*.LP folders) or the sound
+setup (NHL.CFG). Because of the new rosters, start a new league.</pre></section>
+<section id="s3"><h2>3. WHAT THE PATCH CHANGES</h2>
+<h3>A. 1996/97 SEASON (game data)</h3>
+<pre>- 1996/97 rosters, up to 27 players per team, updated ratings, career
+  stats and the 1996/97 schedule.
+- Teams as in 1996/97: Colorado Avalanche instead of Quebec, Phoenix
+  Coyotes instead of Winnipeg, Hartford Whalers.
+- Colorado plays in the Pacific Division as it really did (divisions
+  7/6/6/7). Division and conference standings, team select and the roster
+  menus are adjusted.
+- All-Star Game on 18 January 1997 in San Jose (rosters, jerseys).
+- 71 new player portraits on the player card.</pre>
+<h3>B. GRAPHICS</h3>
+<pre>- 384x240 widescreen game picture. Based on an older community hack, fixed
+  here for new DOSBox-X versions too (full bottom panel, no black band).
+  The mouse leaves no trail in the side bands during a game.
+- 1996/97 team logos in the menus, on the scoreboard and at centre ice
+  (Colorado and Phoenix newly drawn), rinks with team logos.
+- Jerseys in 1996/97 colours with richer shading; menu jersey pictures in
+  exact colours (Colorado, Phoenix new).
+- Scoreboard crests have fixed colours (they used to take the opponent's
+  colours).
+- Players: skates with a white blade holder, boot and glove details.
+- Rink: lighter side glass, smoothed ice lighting, the near glass covers
+  players in the corners too, the boards hide the star and number under a
+  player.
+- Glass breaking: the bottom (near) glass can shatter too, with its own
+  animation, and then shows the ice.
+- The All-Star Game has its own icon and result in the calendar.
+- The button bar in the Scouting report reaches the right edge.</pre>
+<h3>C. SOUND AND MUSIC</h3>
+<pre>- The announcer says Colorado Avalanche and Phoenix Coyotes (new
+  recordings).
+- Post: the post sound plays on a post-and-in goal too, the goal horn comes
+  a moment later and only for a valid goal; the post is heard in replays and
+  over other sounds.
+- A new game starts in silence (the horn from the last game no longer
+  plays on).
+- Organ: unused songs are back (Buffalo, New Jersey, Philadelphia,
+  San Jose), the home song plays at the start of periods 2 and 3.
+- Menu: the original songs alternate as a playlist (first one random, then
+  in order), none loops forever.</pre>
+<h3>D. PHYSICS, SHOTS, PASSES</h3>
+<pre>- Puck on the ice: friction and air drag by real physics (a slow puck
+  stops, it no longer floats on). Gravity and the bounce off the ice are as
+  in the original.
+- Shots 10 % faster, passes 21 % faster.
+- Shot speed grows evenly with Shot Power: 25 = 64 %, 70 = 100 %,
+  100 = 124 %.
+- Every player has the full windup (charge 35) and every one-timer has
+  charge 35. Speed is set by Shot Power alone (originally weak shooters had
+  no full windup and weaker one-timers).
+- A forehand shot is up to 5 % stronger or weaker by how the shooter is
+  turned to the goal; backhand unchanged.
+- A quick forehand shot right after a backhand stance (within 0.5 s): a
+  tapped shot is up to 17 % weaker, the longer you hold, the smaller the
+  penalty (none at full windup). Aiming does not change.
+- Skaters are 3 % faster.
+- Short passes no longer fly at full speed (minimum by Passing), weaker
+  passers sometimes hit skates, occasional "rocket" passes fixed.
+- Lead passes: lead by Passing.
+- Fewer shots over the end glass.
+- A player in the path of a hard shot or pass stops it, knocks it down or
+  only tips it, by his reaction.
+- Hard shots can hit the post (a bug made this impossible in the original).</pre>
+<h3>E. GOALIES</h3>
+<pre>- The glove catches (60-90 % by the Glove rating), the blocker kicks out
+  (by Stick).
+- Rebounds go to the sides rather than back into the slot; a loose puck in
+  front of him is covered more often (by Puck Control).
+- More varied saves: save pictures alternate at random, the save success
+  is not changed by this; varied poses after a catch.
+- Behind the net he follows the puck with a slight lag.
+- Lateral movement by Agility, weight in collisions, he tires during a game
+  (a touch worse after a run of saves), reads passes by Defensive Awareness.
+- The computer pulls its goalie in the 3rd period about 1:30-2:30 before
+  the end, by the score.
+- Goalies get goals, assists and points in the stats and appear in the
+  scoring leaders.</pre>
+<h3>F. SKILLS AND ARTIFICIAL INTELLIGENCE</h3>
+<pre>- Player ratings show where they belong:
+  * one-timer reach by Accuracy + Offensive Awareness,
+  * shot blocking by Defensive Awareness, Aggressiveness and weight,
+  * tips in front of the net by Stickhandling,
+  * board battles by weight and Checking,
+  * getting up after a hit by Agility, Endurance and weight,
+  * hit accuracy by Agility, reach for a loose puck by Agility and Speed,
+  * poke checks by Stickhandling and Agility,
+  * fatigue hurts shot and pass accuracy, and Endurance speeds up rest on
+    the bench (only with automatic line changes on).
+- The AI shoots when it has an open lane (by Offensive Awareness) and hits
+  by Aggressiveness.
+- Forwards move and cut more, players without the puck get open; when the
+  puck is behind the net, the wingers come closer to the goal.
+- Defencemen in the attacking zone set up for the pass and the shot; in
+  their own zone they keep a gap by Defensive Awareness.
+- The computer's quick one-timer no longer uses a reversed windup.
+- Lines 2-4 and defence pairs 2-3 of computer teams are sorted by ability
+  (your lines and line 1 unchanged).
+- Injuries do not stop play: the player falls, writhes for a while and play
+  goes on; while he is down he cannot take the puck.</pre>
+<h3>G. CONTROLS</h3>
+<pre>- Switching players on defence: repeated presses cycle through the
+  candidates.
+- One-touch pass: press pass while your pass is travelling, and the
+  receiver passes on at once in the direction you hold.
+- A shoot press during a pass is remembered, so a quick pass-and-shot does
+  not lose the shot.
+- One-timer: bigger reach, the player turns into the shot when he has time,
+  and does not freeze when the pass misses.
+- Fixed switching to the pass receiver after a tipped or missed pass.</pre>
+<h3>H. GAME</h3>
+<pre>- The clock on the panel always runs from 20:00, whatever the period
+  length.
+- The periods you play (league and exhibition games) last half as long
+  as the period length set in the options, overtime too; the panel
+  clock still runs from 20:00.
+- The referee waits half as long at faceoffs.
+- A player checked over the boards onto the opponent's bench sits there
+  twice as long.
+- Replays are smoother (every frame) and just as long; saved replays in a
+  league are fixed and complete.
+- The intro video is skipped.
+- The game summary is clearer (like the Out of Town page).</pre>
+<h3>I. OUT-OF-TOWN SCORES AND HIGHLIGHTS</h3>
+<pre>- Between periods you see the real scores of the day's other games so far
+  (none before your game), with the goals under the teams as
+  "Scorer (Assist, Assist) mm:ss".
+- Highlights of the other games match the real goals: the puck starts with
+  the team that is to score; a team that did not score in the period does
+  not score; the banner shows the real scorer, assists, time and the
+  player's season goal number; goalies really make saves in the highlights;
+  the panel shows the line on the ice.
+- A highlight starts early in the period (17:00 to 19:00 on the panel
+  clock), so there is time for its goal; its clock follows the period
+  length you chose.</pre>
+<h3>J. LEAGUE, CALENDAR, STATS</h3>
+<pre>- Calendar: clicking a day without your game shows that day's results,
+  clicking a game opens a window with its goals. The goals of every league
+  game are saved (GOALS.LOG / GOALS.DAT in the league folder).
+- League stats: clicking a player opens his card.
+- Scouting report: the Simulate button simulates your game (in the
+  playoffs too).
+- Playoffs: the other series are played alongside yours.
+- The Print item is gone from the league and stats menus.</pre>
+<h3>K. SEASON SIMULATION (games you do not play)</h3>
+<pre>- Results by player ratings and their stats (small samples are pulled
+  toward the average).
+- Realistic goal totals (about 6 per game), the ratio of goals by forwards
+  and defencemen, assists (2 / 1 / 0) and stronger stars.
+- Power plays and home-ice advantage as in the real 1996/97 season.
+- The defence on the ice limits the opponent's shots, realistic shot
+  totals and save percentages, shots are credited to the right goalie.
+- Line usage as in reality, players occasionally miss a game and a
+  replacement plays.
+- Plus/minus is not counted for power-play goals (NHL rule).</pre>
+<h3>L. BUGS OF THE ORIGINAL GAME FIXED</h3>
+<pre>- Hard shots never hit the post (a bug in the net check).
+- The simulation credited shots to the wrong goalie.
+- The computer's quick one-timer used a reversed windup.</pre></section>
+<section id="s4"><h2>4. CREDITS</h2>
+<pre>- Original game: NHL Hockey 95, EA Sports (1994).
+- 1996/97 rosters, logos, jerseys and rinks (NHL Hockey 97 PC Total
+  Conversion 1.0), game modifications, fixes and announcer recordings:
+  Hovnik.
+- 384x240 widescreen: older community hack, author unknown.
+- Player portraits: photos from hockeydb.com.</pre></section>
+<section id="s5"><h2>5. TECHNICAL</h2>
+<pre>- The patch is in BPS format (data\*.bps) and works only with the original
+  CD files (MD5 and CRC32 checks). The original HOCKEY.EXE from the CD has
+  MD5 4144fd0516be867c82c22f102edf3f87.
+- The .bps files also work in common tools (Floating IPS, Rom Patcher JS);
+  data\manifest.txt tells which patch belongs to which file.</pre></section>
+</div>
+</main>
+<footer><div class="wrap">
+<p>Unofficial fan modifications by Hovnik. The downloads contain no original game files: you need your own copy of
+each game. All games, names and trademarks belong to their respective owners.</p>
+</div></footer>
+</body>
+</html>

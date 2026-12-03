@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worms Reinforcements - Maps and weapons patch (PC, DOS)</title>
+<meta name="description" content="This patch for Worms Reinforcements (Team17, 1995) brings the pre-drawn maps (including the Challenge mode maps) into the random landscapes of Play Game, and adds the Mole Bomb, Sheep, Banana Bomb and Minigun to the Weapon Options menu and the weapon panel.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23a8400f'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='20' font-weight='700' text-anchor='middle' fill='white'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html">Hovnik<span>/</span>mods</a>
+<nav><a href="index.html#how">How to install</a></nav>
+</div></header>
+<main class="wrap">
+<a class="back" href="index.html">&larr; All mods</a>
+<div class="game-head">
+<h1>Worms Reinforcements</h1>
+<p class="sub">Maps and weapons patch (PC, DOS) &middot; Version 1.0 (December 2026) &middot; Author: Hovnik</p>
+<div class="tags"><span class="tag">Team17 1995</span><span class="tag">DOS</span></div>
+</div>
+<div class="intro"><p>This patch for Worms Reinforcements (Team17, 1995) brings the pre-drawn maps (including the Challenge mode maps) into the random landscapes of Play Game, and adds the Mole Bomb, Sheep, Banana Bomb and Minigun to the Weapon Options menu and the weapon panel. It contains only the differences from the original program, so you must own the original game.</p></div>
+<div class="download"><a class="btn" href="files/WormsReinforcements_patch_1.0.zip" download>Download <small>43 KB, v1.0</small></a><div class="meta">WormsReinforcements_patch_1.0.zip &middot; SHA-256 <code>360cd61f5071cb9aa1f786a8b8b01eb2f2f46b044496645cfa349f47244d6a64</code></div></div>
+<div class="gallery"><figure><a href="img/worms/01.png"><img src="img/worms/01.png" alt="A pre-drawn map in Play Game" loading="lazy"></a><figcaption>A pre-drawn map in Play Game</figcaption></figure></div>
+<ul class="toc"><li><a href="#s1">Requirements</a></li><li><a href="#s2">Installation</a></li><li><a href="#s3">What the patch changes</a></li><li><a href="#s4">Credits</a></li><li><a href="#s5">Technical</a></li></ul>
+<div class="doc">
+<section id="s1"><h2>1. REQUIREMENTS</h2>
+<pre>- Worms Reinforcements for DOS (CD version), the version whose
+  WORMS\BIN\WRMS.EXE has 493,309 bytes (MD5 a35e8c172df4f0f9336a544ba6967279).
+- DOSBox-X (<a href="https://dosbox-x.com">https://dosbox-x.com</a>).
+  The patch was tested in DOSBox-X 2026.10.01 on Windows with the included
+  WormsReinforcements-dosbox-x.conf - the exact configuration used for
+  testing. Other emulators or configurations are not tested.
+- Windows: nothing else. Linux / macOS: Python 3.</pre></section>
+<section id="s2"><h2>2. INSTALLATION</h2>
+<pre>1) Install the game, e.g. into C:\GAMES\WormsRe (the folder with
+   IAFIX.BAT and the folders WORMS and cd).
+2) Unzip the patch anywhere (not into the game folder).
+3) Run INSTALL_PATCH.bat and type the game folder - either that folder or
+   its WORMS folder (or drag the folder onto INSTALL_PATCH.bat with the
+   mouse).
+4) Start DOSBox-X with the included WormsReinforcements-dosbox-x.conf
+   (change only the "mount c:" line at its end to your game folder), e.g.:
+      dosbox-x.exe -conf WormsReinforcements-dosbox-x.conf
+   Use this configuration as it is: the game was tested only with it.
+
+Linux / macOS:
+      python3 patch.py /path/to/game
+
+Uninstall: UNINSTALL_PATCH.bat (or python3 patch.py /path/to/game --undo).
+The patch keeps the original WRMS.EXE in the WORMS folder, in the subfolder
+"backup_before_patch", and uninstalling puts it back. Running the patch
+again does no harm. Settings (WORMS.CFG) are not touched.</pre></section>
+<section id="s3"><h2>3. WHAT THE PATCH CHANGES</h2>
+<h3>A. MAPS IN PLAY GAME</h3>
+<pre>- When the landscape is set to random, every second game is played on one
+  of the pre-drawn maps from WORMS\DATA\CUSTOM\GFX (41 maps: the 25
+  Challenge mode maps and others such as ANKH, BIRDS, CHEESE, HIVE,
+  ISLANDS, PIRATES, SPACE or TNT); the other half are generated
+  landscapes as before. In the original game Play Game never used them.
+- On the pre-drawn maps (also custom maps typed in by hand) the wind
+  follows the WIND STRENGTH setting of Game Options, OFF included, instead
+  of the wind stored in the map's .INF file. Gravity, friction,
+  background, water and music still come from the .INF file, because the
+  game has no options for them. All other Game and Weapon Options work on
+  these maps as on generated landscapes.</pre>
+<h3>B. WEAPON OPTIONS MENU</h3>
+<pre>- Two new rows: MOLE BOMB | SHEEP and BANANA BM. | MINIGUN. Each can be
+  set to OFF, 1-9 or ON (unlimited) like the other weapons and is saved
+  in WORMS.CFG.</pre>
+<h3>C. WEAPON PANEL</h3>
+<pre>- The two empty slots now hold the Sheep and the Banana Bomb.
+- The Surrender slot now holds the Minigun (the Uzi stays where it was).
+- All teams get the same numbers of every weapon, as set in Weapon
+  Options.
+
+Known limit: computer-controlled teams have the new weapons but do not
+use them - the computer player only knows the 12 original weapons of its
+weapon choice (also in the original game).</pre></section>
+<section id="s4"><h2>4. CREDITS</h2>
+<pre>- Original game: Worms Reinforcements, Team17 / Ocean (1995).
+- Game modifications: Hovnik.</pre></section>
+<section id="s5"><h2>5. TECHNICAL</h2>
+<pre>- Only WORMS\BIN\WRMS.EXE is changed (a DOS/4GW program): a few patched
+  instructions, the new menu code and data in free space at the end of the
+  code object, and its relocation (fixup) table updated to match.
+- The patch is in BPS format (data\WRMS.EXE.bps) and works only with the
+  original file (MD5 and CRC32 checks). The original WRMS.EXE has
+  MD5 a35e8c172df4f0f9336a544ba6967279.
+- The .bps file also works in common tools (Floating IPS, Rom Patcher JS).</pre></section>
+</div>
+</main>
+<footer><div class="wrap">
+<p>Unofficial fan modifications by Hovnik. The downloads contain no original game files: you need your own copy of
+each game. All games, names and trademarks belong to their respective owners.</p>
+</div></footer>
+</body>
+</html>

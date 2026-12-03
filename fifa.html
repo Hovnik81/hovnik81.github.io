@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIFA International Soccer - 640x400 gameplay patch (PC, DOS)</title>
+<meta name="description" content="This patch shows the match of FIFA International Soccer (EA Sports, 1994) at 640x400 - four times as much of the pitch on screen - and changes the AI, the controls and the team rosters.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23a8400f'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='20' font-weight='700' text-anchor='middle' fill='white'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html">Hovnik<span>/</span>mods</a>
+<nav><a href="index.html#how">How to install</a></nav>
+</div></header>
+<main class="wrap">
+<a class="back" href="index.html">&larr; All mods</a>
+<div class="game-head">
+<h1>FIFA International Soccer</h1>
+<p class="sub">640x400 gameplay patch (PC, DOS) &middot; Version 1.0 (December 2026) &middot; Author: Hovnik</p>
+<div class="tags"><span class="tag">EA Sports 1994</span><span class="tag">DOS</span></div>
+</div>
+<div class="intro"><p>This patch shows the match of FIFA International Soccer (EA Sports, 1994) at 640x400 - four times as much of the pitch on screen - and changes the AI, the controls and the team rosters. It contains only the differences from the original program, so you must own the original game.</p></div>
+<div class="download"><a class="btn" href="files/FIFA93_patch_1.0.zip" download>Download <small>101 KB, v1.0</small></a><div class="meta">FIFA93_patch_1.0.zip &middot; SHA-256 <code>44775786988c0a02b610f4d8cd2aea1d49ed482729eee69b30a61933a6dcab53</code></div></div>
+<div class="gallery"><figure><a href="img/fifa/01.jpg"><img src="img/fifa/01.jpg" alt="The match at 640x400" loading="lazy"></a><figcaption>The match at 640x400</figcaption></figure></div>
+<ul class="toc"><li><a href="#s1">Requirements</a></li><li><a href="#s2">Installation</a></li><li><a href="#s3">What the patch changes</a></li><li><a href="#s4">Credits</a></li><li><a href="#s5">Technical</a></li></ul>
+<div class="doc">
+<section id="s1"><h2>1. REQUIREMENTS</h2>
+<pre>- FIFA International Soccer for DOS, the version whose fifa.exe has
+  816,980 bytes (MD5 e45b81f34ea8692664c350d7dfeb1c1e); its files are dated
+  24 December 1996. Other versions (the 1994 floppy release, the CD-ROM
+  release with speech) have a different fifa.exe and are not supported.
+- The game looks for a CD-ROM drive. In the tested set-up the
+  FIFA International Soccer CD image is mounted as drive D: (see the
+  included configuration).
+- DOSBox-X (<a href="https://dosbox-x.com">https://dosbox-x.com</a>).
+  The patch was tested in DOSBox-X 2026.10.01 on Windows with the included
+  FIFA93-dosbox-x.conf - the exact configuration used for testing. Other
+  emulators, plain DOSBox or other configurations are not tested.
+- Windows: nothing else. Linux / macOS: Python 3.</pre></section>
+<section id="s2"><h2>2. INSTALLATION</h2>
+<pre>1) Install the game, e.g. into C:\GAMES\FIFA.
+2) Unzip the patch anywhere (not into the game folder).
+3) Run INSTALL_PATCH.bat and type the game folder - the folder with
+   fifa.exe (or drag the folder onto INSTALL_PATCH.bat with the mouse).
+4) Start DOSBox-X with the included FIFA93-dosbox-x.conf, e.g.:
+      dosbox-x.exe -conf FIFA93-dosbox-x.conf
+   Change only the two lines at its end: "mount c" = your game folder,
+   "imgmount d" = your CD image (.cue or .iso).
+   Use this configuration as it is: the 640x400 screen needs its S3 SVGA
+   card (machine=svga_s3) and its speed settings (core=dynamic,
+   cputype=pentium, cycles=fixed 120000).
+
+Linux / macOS:
+      python3 patch.py /path/to/game
+
+Uninstall: UNINSTALL_PATCH.bat (or python3 patch.py /path/to/game --undo).
+The patch keeps the original fifa.exe in the game folder, in the subfolder
+"backup_before_patch", and uninstalling puts it back. Running the patch
+again does no harm. Settings (fifa.cfg) and replays are not touched.</pre></section>
+<section id="s3"><h2>3. WHAT THE PATCH CHANGES</h2>
+<h3>A. 640x400 MATCH SCREEN</h3>
+<pre>- The match is drawn at 640x400 (VESA) instead of 320x200. Players, ball
+  and pitch keep their size, so you see twice as far in each direction -
+  four times as much of the pitch.
+- The whole picture is redrawn every frame from a full copy of the pitch
+  (the original scrolled a 320x200 window in hardware).
+- The camera follows the ball faster (it closes 1/4 of the gap each frame
+  instead of 1/16), so it no longer lags behind shots.
+- The score bar, flags, captions, aim box, inset window (e.g. the coin
+  toss) and selectors keep their original size and sit in the centre of
+  the screen; the message bar is at the bottom centre.</pre>
+<h3>B. TEAM-MATES AND OPPONENTS (AI)</h3>
+<pre>- In open play the whole team shifts a quarter of the way towards the
+  ball and moves as a block.
+- When a team-mate has the ball, the others run forward to offer
+  themselves for a pass.
+- Players no longer re-aim all the time: small changes of their target
+  point are ignored, bigger ones are followed smoothly. The random
+  wandering around the target point is gone.
+- Defending: an AI defender facing the player on the ball first stays
+  goal-side of him and goes in for the ball only after a short random
+  delay (at once near his own goal), then backs off again.</pre>
+<h3>C. YOUR PLAYER</h3>
+<pre>- The player you control always follows your joystick / keys. Before, when
+  he was the nearest to the ball or the receiver of a pass, the game ran
+  him to the ball by itself. He still traps or takes the ball when he gets
+  to it; with no input he stands still.
+- Passing: the pass goes to the team-mate best lined up with the direction
+  you face - on long passes ahead of him along his run, with enough pace
+  to reach him. With nobody in that direction it goes into space as
+  before.</pre>
+<h3>D. BALL CONTROL</h3>
+<pre>- Tackling: a player can take the ball only when he is closer to it than
+  the player who has it - no more stealing it from behind.
+- Dribbling: the player on the ball runs at a steady 29/32 of his top
+  speed instead of slowing down with every touch, and pushes the ball a
+  little further ahead.</pre>
+<h3>E. TEAMS</h3>
+<pre>- Updated rosters: player names and player data, line-ups, tactics,
+  kits / ratings and coach names of the national teams (Wales and the
+  EA All Stars keep the original ones).</pre></section>
+<section id="s4"><h2>4. CREDITS</h2>
+<pre>- Original game: FIFA International Soccer, EA Sports / Electronic Arts
+  (1994).
+- Game modifications: Hovnik.</pre></section>
+<section id="s5"><h2>5. TECHNICAL</h2>
+<pre>- Only fifa.exe is changed. The original fifa.exe is a Phar Lap TNT
+  program whose code is packed and encrypted. The patcher first unpacks
+  and decrypts it; the patch is made against the original file with this
+  decrypted image appended, so it holds only the changes (the new code,
+  the 640x400 renderer and the roster data) and no original game code.
+- The patched fifa.exe is stored decrypted (the decryption step at start-up
+  is replaced by a jump to the game) with the new code added at its end.
+- The patch is in BPS format (data\fifa.exe.bps). Every step is checked
+  (MD5 and CRC32): the original fifa.exe, the decrypted image and the
+  result.</pre></section>
+</div>
+</main>
+<footer><div class="wrap">
+<p>Unofficial fan modifications by Hovnik. The downloads contain no original game files: you need your own copy of
+each game. All games, names and trademarks belong to their respective owners.</p>
+</div></footer>
+</body>
+</html>

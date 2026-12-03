@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenCiv1 (Civilization) - Modified build</title>
+<meta name="description" content="OpenCiv1 (OpenCivOne, by Rajko Horvat) is an open-source rewrite of the original 1991 DOS Civilization by Sid Meier / MicroProse. This build adds a wide-screen map view, AdLib music and sound, several conveniences and bug fixes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23a8400f'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='20' font-weight='700' text-anchor='middle' fill='white'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html">Hovnik<span>/</span>mods</a>
+<nav><a href="index.html#how">How to install</a></nav>
+</div></header>
+<main class="wrap">
+<a class="back" href="index.html">&larr; All mods</a>
+<div class="game-head">
+<h1>OpenCiv1 (Civilization)</h1>
+<p class="sub">Modified build &middot; Version 1.0 (December 2026) &middot; Modifications: Hovnik</p>
+<div class="tags"><span class="tag">Civilization 1991</span><span class="tag">Windows</span><span class="tag">GPL-3.0</span></div>
+</div>
+<div class="intro"><p>OpenCiv1 (OpenCivOne, by Rajko Horvat) is an open-source rewrite of the original 1991 DOS Civilization by Sid Meier / MicroProse. This build adds a wide-screen map view, AdLib music and sound, several conveniences and bug fixes.</p><p>It contains no file of the original game. You must own the original Civilization for DOS; the program reads its pictures, texts, sound driver and saved games from your own copy.</p></div>
+<div class="download"><a class="btn" href="files/OpenCiv1_mod_1.0.zip" download>Download <small>13.9 MB, v1.0</small></a><div class="meta">OpenCiv1_mod_1.0.zip &middot; SHA-256 <code>3816f84d6a065c86a78a0d137be694697e2099a80bd646ba9c66f4ee3bb11f53</code></div></div>
+<div class="gallery"><figure><a href="img/openciv1/01.jpg"><img src="img/openciv1/01.jpg" alt="The wide map view" loading="lazy"></a><figcaption>The wide map view</figcaption></figure></div>
+<ul class="toc"><li><a href="#s1">Requirements</a></li><li><a href="#s2">Installation</a></li><li><a href="#s3">What is changed</a></li><li><a href="#s4">Bonus: dosbox-x configuration for the original dos game</a></li><li><a href="#s5">Credits and licences</a></li></ul>
+<div class="doc">
+<section id="s1"><h2>1. REQUIREMENTS</h2>
+<pre>- The original Civilization for DOS (1991, version 475.05 - the version
+  OpenCiv1 is built on), installed or copied to a folder, e.g.
+  C:\GAMES\Civilization (the folder with CIV.EXE).
+- Windows 10 or 11, 64-bit.
+- .NET Runtime 8 or newer (free from Microsoft, <a href="https://dotnet.microsoft.com">https://dotnet.microsoft.com</a>).
+  If it is missing, Windows offers the download when you start the game.</pre></section>
+<section id="s2"><h2>2. INSTALLATION</h2>
+<pre>1) Unzip the package.
+2) Copy the OpenCiv1 folder into your Civilization folder, so that you get
+   e.g. C:\GAMES\Civilization\OpenCiv1\OpenCivOne.exe.
+3) Start OpenCivOne.exe.
+
+The program finds the original game by itself when it is in the same folder,
+in the folder above, or in a folder named Civilization, Civ or Civ1 next to
+the program's folder. Otherwise it asks for the folder with CIV.EXE once and
+remembers it. Nothing in your Civilization folder is changed; saved games
+are written there just as the original game writes them (CIVIL0-9.SVE).
+
+Uninstall: delete the OpenCiv1 folder (and, if you want, the settings folder
+Games\OpenCivOne in your user folder).</pre></section>
+<section id="s3"><h2>3. WHAT IS CHANGED (compared with OpenCiv1)</h2>
+<h3>A. WIDE SCREEN</h3>
+<pre>- The map view fills the whole screen. Game / Preferences offers the
+  screen size:
+      320 x 200   15 x 12 map squares (the original view)
+      640 x 400   35 x 24 map squares (default)
+      960 x 600   50 x 36 map squares
+     1280 x 800   70 x 49 map squares
+  The choice is remembered.
+- At 960 x 600 and 1280 x 800 the menu bar, the left panel and all dialogs
+  are shown twice as large, so text stays readable; the map stays 1:1.
+- NumPad + and NumPad - zoom by switching the screen size; the same map
+  square stays in the centre.
+- Dialogs and reports open in the centre of the map.
+- The mini map is centred on the view and its frame shows the visible area.
+- Optional xBRZ smoothing of the picture (Game / Preferences / xBRZ
+  smoothing), the same scaler as DOSBox-X uses.
+- The game starts in full screen; Alt+Enter or F11 switches to a window and
+  back.
+- The start-up warning about the alpha release is no longer shown.</pre>
+<h3>B. MUSIC AND SOUND</h3>
+<pre>- AdLib music and sound effects. OpenCiv1 itself is silent; this build runs
+  the original game's own AdLib driver (ASOUND.CVL from your copy) in a
+  small 8086 interpreter and plays it through the Nuked OPL3 emulator, so
+  it sounds like the DOS game with an AdLib / Sound Blaster card.</pre>
+<h3>C. CONTROLS AND CONVENIENCE</h3>
+<pre>- Load Game during play: Game menu / Load Game (it replaces Find City,
+  which is still on the ? key) or Alt+L. The game continues as after
+  loading from the main menu.
+- City screen: the Left and Right arrows go to your previous / next city
+  in alphabetical order.
+- Menus: the highlighted line follows the mouse also when it moves straight
+  up or down, so a click always picks the line under the pointer.
+- Saved games from translated versions of Civilization load with the
+  English nation and unit names.</pre>
+<h3>D. BUG FIXES</h3>
+<pre>- A unit that was sentried, fortified or put to work and then woken up in
+  the same turn got a full set of moves again. Now it gets back only the
+  moves it had left.
+- Selecting an aircraft again after its moves ran out used a second turn of
+  fuel (a Bomber could fall out of the sky a turn early). Fuel is now used
+  once per turn.
+- A Settler carried by a ship could build roads and railroads on the
+  ocean.</pre></section>
+<section id="s4"><h2>4. BONUS: DOSBOX-X CONFIGURATION FOR THE ORIGINAL DOS GAME</h2>
+<pre>OpenCiv1 runs directly in Windows and does not need DOSBox. If you also want
+to play the original 1991 DOS Civilization, bonus\Civilization-DOS-dosbox-x.conf
+is the DOSBox-X configuration it is played with (DOSBox-X 2026.10.01,
+<a href="https://dosbox-x.com">https://dosbox-x.com</a>): S3 SVGA, 16 MB, Sound Blaster 16 (220 / 7 / 1 / 5),
+xBRZ scaler, full screen. Change only the "mount C:" line at its end to the
+folder with CIV.EXE, then start:
+      dosbox-x.exe -conf Civilization-DOS-dosbox-x.conf</pre></section>
+<section id="s5"><h2>5. CREDITS AND LICENCES</h2>
+<pre>- Original game: Sid Meier's Civilization, MicroProse (1991). Not included.
+- OpenCiv1 / OpenCivOne: Rajko Horvat, MIT licence (OpenCiv1\LICENSE,
+  OpenCiv1\README.md).
+- Modifications in this build: Hovnik.
+- xBRZ scaler: Zenju, GPL-3.0 (OpenCiv1\xBRZ-License-GPL3.txt).
+- Nuked OPL3 emulator: Nuke.YKT, LGPL-2.1 (OpenCiv1\NukedOPL3-License-LGPL.txt).
+- Avalonia UI, SkiaSharp, HarfBuzzSharp, NAudio: their own open-source
+  licences.
+
+Because the xBRZ scaler is GPL-3.0, this build as a whole is distributed
+under the GPL-3.0. Its complete source code is in
+source\OpenCiv1_mod_source.zip (build: dotnet build -c Release in the src
+folder, .NET SDK 8 or newer). With the source, OpenCiv1 also runs on Linux
+and macOS (music and sound there are not tested).</pre></section>
+</div>
+</main>
+<footer><div class="wrap">
+<p>Unofficial fan modifications by Hovnik. The downloads contain no original game files: you need your own copy of
+each game. All games, names and trademarks belong to their respective owners.</p>
+</div></footer>
+</body>
+</html>
