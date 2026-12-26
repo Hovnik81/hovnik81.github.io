@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Railroad Tycoon II - Tunnels patch (PC, Windows)</title>
+<meta name="description" content="This patch adds tunnels to Railroad Tycoon II Platinum (PopTop Software, 1998): drag track across a mountain and the game offers to go through it. It also brings double-track bridges across the sea, widescreen resolutions, cheaper bridge and tunnel maintenance and a camera that follows a train.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0b16'/%3E%3Crect x='2' y='2' width='28' height='28' fill='none' stroke='%23ff3ea5' stroke-width='2'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='20' font-weight='700' text-anchor='middle' fill='%233ee8ff'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html">Hovnik<span>/</span>mods<span class="cursor"></span></a>
+<nav><a href="index.html#how">How to install</a></nav>
+</div></header>
+<main class="wrap">
+<a class="back" href="index.html">&larr; All mods</a>
+<div class="game-top">
+<div class="game-info">
+<h1>Railroad Tycoon II</h1>
+<p class="sub">Tunnels patch (PC, Windows) &middot; Version 1.0 (December 2026) &middot; Author: Hovnik</p>
+<div class="tags"><span class="tag">Platinum</span><span class="tag">PopTop Software 1998</span><span class="tag">Windows</span></div>
+<div class="intro"><p>This patch adds tunnels to Railroad Tycoon II Platinum (PopTop Software, 1998): drag track across a mountain and the game offers to go through it. It also brings double-track bridges across the sea, widescreen resolutions, cheaper bridge and tunnel maintenance and a camera that follows a train. It contains only the changes, not the game, so you must own the original game.</p></div>
+<div class="download"><a class="btn" href="RailroadTycoon2_patch_1.0.zip" download>Download <small>279 KB, v1.0</small></a><div class="meta">RailroadTycoon2_patch_1.0.zip &middot; SHA-256 <code>38ad228a29217eed094effd79d876d11d335eaf363c2d61c26593cfb73226151</code></div></div>
+</div>
+<figure class="screen"><a class="shot" href="railroad-tycoon-2.jpg"><img src="railroad-tycoon-2.jpg" alt="A double-track tunnel at Trieste, 1280x800"></a><figcaption>A double-track tunnel at Trieste, 1280x800</figcaption></figure>
+</div>
+<ul class="toc"><li><a href="#s1">Requirements</a></li><li><a href="#s2">Installation</a></li><li><a href="#s3">What the patch changes</a></li><li><a href="#s4">Good to know</a></li><li><a href="#s5">Credits</a></li><li><a href="#s6">Technical</a></li></ul>
+<div class="doc">
+<section id="s1"><h2>1. REQUIREMENTS</h2>
+<pre>- Railroad Tycoon II Platinum from GOG.com, installed, with this file in
+  the game folder:
+    RT2_PLAT.EXE  1,560,576 bytes, MD5 e336cf89662d8a4f309c384d13c456b1
+  With any other RT2_PLAT.EXE the installer stops with a message and
+  changes nothing.
+- Windows 10 or 11.</pre></section>
+<section id="s2"><h2>2. INSTALLATION</h2>
+<pre>1) Unzip the patch anywhere and run RT2_tunely_patch.exe (in English, or
+   in Czech on a Czech or Slovak Windows).
+2) Check the game folder it has found, or choose it.
+3) Click Install.
+4) Start the game with the new desktop shortcut "Railroad Tycoon II -
+   tunnels", or with RT2_TUNEL.EXE in the game folder.
+
+The original game is not changed. The patched one is added beside it, so
+GOG Galaxy and the old shortcut still start the original.
+
+The installer is not digitally signed, so Windows may show "Windows
+protected your PC". "More info" and "Run anyway" continue. You can
+compare the SHA-256 of the download with the one on this page first.
+
+Uninstall: run RT2_tunely_patch.exe again and click Remove patch. The
+original game and your saved games stay.</pre></section>
+<section id="s3"><h2>3. WHAT THE PATCH CHANGES</h2>
+<pre>Tunnels
+- Drag track across a mountain. Where it pays off, the game offers a
+  tunnel instead of the climb. Hold Ctrl while laying track to stay on
+  the surface.
+- A single-track tunnel costs $120,000 a square, double track $180,000.
+- Trains wait for each other in a single-track tunnel and pass each
+  other in a double one.
+- Other track may run above a tunnel.
+
+Bridges
+- Long bridges across the sea can have double track, for $180,000 a
+  square.
+- Trains do not slow down on stone bridges.
+
+Maintenance
+- A square of tunnel or bridge costs at most $100 a month, $150 with
+  double track. The original game takes 0.5 % of the building price
+  every month. Ordinary track costs the same as before. The change
+  holds for your rivals too.
+
+Screen
+- Widescreen and higher resolutions: in the game open Options, page
+  General, and choose Screen Size. The list depends on your monitor;
+  1920x1080 and 2560x1440 are the ones tested most.
+
+Camera
+- Double click a train in the list at the bottom and the camera follows
+  it. A click on the map, on the small map or the arrow keys end that.
+  The D key shows the train's details.</pre></section>
+<section id="s4"><h2>4. GOOD TO KNOW</h2>
+<pre>- Saved games of the original version can be loaded.
+- Open games in which you built tunnels or double-track sea bridges only
+  in the patched version.
+- Multiplayer and saved campaign games have not been tested with the
+  patch.</pre></section>
+<section id="s5"><h2>5. CREDITS</h2>
+<pre>- Original game: Railroad Tycoon II, PopTop Software / Gathering of
+  Developers, 1998.
+- Game modification: Hovnik.</pre></section>
+<section id="s6"><h2>6. TECHNICAL</h2>
+<pre>- The installer reads RT2_PLAT.EXE, checks its SHA-256, applies the
+  stored differences and writes the result as RT2_TUNEL.EXE. It checks
+  the result as well.
+- The chosen resolution is kept in RT2_TUNEL.INI in the game folder.
+- Without the window:
+      RT2_tunely_patch.exe /install "C:\path\to\game"
+      RT2_tunely_patch.exe /remove  "C:\path\to\game"
+  Exit code 0 means done.</pre></section>
+</div>
+</main>
+<footer><div class="wrap">
+<p>Unofficial fan modifications by Hovnik. The downloads contain no original game files: you need your own copy of
+each game. All games, names and trademarks belong to their respective owners.</p>
+<p class="prompt">C:\&gt; EXIT</p>
+</div></footer>
+</body>
+</html>
