@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Super Off Road - 16 tracks and save game patch (PC, DOS)</title>
+<meta name="description" content="This patch for Ivan &quot;Ironman&quot; Stewart&#x27;s Super Off Road (Virgin Games, 1990) adds the 8 tracks of the arcade Track-Pak (16 in total, also driven in the opposite direction), saved games with 8 slots, an ending after 64 races and computer trucks that no longer speed up or slow down according to your position.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0b16'/%3E%3Crect x='2' y='2' width='28' height='28' fill='none' stroke='%23ff3ea5' stroke-width='2'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='20' font-weight='700' text-anchor='middle' fill='%233ee8ff'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html">Hovnik<span>/</span>mods<span class="cursor"></span></a>
+<nav><a href="index.html#how">How to install</a></nav>
+</div></header>
+<main class="wrap">
+<a class="back" href="index.html">&larr; All mods</a>
+<div class="game-top">
+<div class="game-info">
+<h1>Super Off Road</h1>
+<p class="sub">16 tracks and save game patch (PC, DOS) &middot; Version 1.0 (December 2026) &middot; Author: Hovnik</p>
+<div class="tags"><span class="tag">Virgin Games 1990</span><span class="tag">DOS</span></div>
+<div class="intro"><p>This patch for Ivan &quot;Ironman&quot; Stewart&#x27;s Super Off Road (Virgin Games, 1990) adds the 8 tracks of the arcade Track-Pak (16 in total, also driven in the opposite direction), saved games with 8 slots, an ending after 64 races and computer trucks that no longer speed up or slow down according to your position. You must own the original game.</p></div>
+<div class="download"><a class="btn" href="SuperOffRoad_patch_1.0.zip" download>Download <small>137 KB, v1.0</small></a><div class="meta">SuperOffRoad_patch_1.0.zip &middot; SHA-256 <code>053386c27a514e4708a5190fe762c2ec4fe475b536349e49be51f9b689678bc1</code></div></div>
+</div>
+<figure class="screen"><a class="shot" href="super-off-road.jpg"><img src="super-off-road.jpg" alt="Volcano Valley, one of the 8 new tracks"></a><figcaption>Volcano Valley, one of the 8 new tracks</figcaption></figure>
+</div>
+<ul class="toc"><li><a href="#s1">Requirements</a></li><li><a href="#s2">Installation</a></li><li><a href="#s3">What the patch changes</a></li><li><a href="#s4">Credits</a></li><li><a href="#s5">Technical</a></li></ul>
+<div class="doc">
+<section id="s1"><h2>1. REQUIREMENTS</h2>
+<pre>- Super Off Road for DOS, the version whose GAME.EXE has 76,256 bytes and
+  the date 10 October 1990 (MD5 9a74e3a4a75d91aed1d370ff02ed12e7).
+  There are other DOS versions with a GAME.EXE of the same size; the
+  installer recognizes them and changes nothing.
+- EGA or VGA graphics. The patch does not support the CGA and Tandy modes.
+- DOSBox-X (<a href="https://dosbox-x.com">https://dosbox-x.com</a>).
+  The patch was tested in DOSBox-X 2026.10.01 on Windows. The included
+  SuperOffRoad-dosbox-x.conf is the configuration the game is played with.
+- Windows: nothing else. Linux / macOS: Python 3.</pre></section>
+<section id="s2"><h2>2. INSTALLATION</h2>
+<pre>1) Unzip the patch anywhere (not into the game folder).
+2) Run INSTALL_PATCH.bat and type the game folder, the one with GAME.EXE
+   (or drag the folder onto INSTALL_PATCH.bat with the mouse).
+3) Start DOSBox-X with the included SuperOffRoad-dosbox-x.conf (change only
+   the "mount C:" line at its end to your game folder), e.g.:
+      dosbox-x.exe -conf SuperOffRoad-dosbox-x.conf
+   In your own DOSBox setup start the game with GO or IRONMAN, not with
+   GAME.EXE.
+
+Linux / macOS:
+      python3 patch.py /path/to/game
+
+Uninstall: UNINSTALL_PATCH.bat (or python3 patch.py /path/to/game --undo).
+The original files are kept in the subfolder "backup_before_patch" of the
+game folder and uninstalling puts them back. Running the patch again does
+no harm. Your saved games stay in the folder.</pre></section>
+<section id="s3"><h2>3. WHAT THE PATCH CHANGES</h2>
+<h3>A. TRACKS</h3>
+<pre>- 8 new tracks from the arcade Track-Pak, 16 in total. The new ones are
+  Redoubt-about, Rio Trio, Leapin' Lizards, Cutoff Pass, Volcano Valley,
+  Pig Bog, Shortcut and Boulder Hill.
+- Original and new tracks alternate: 16 races forward, the same 16 tracks
+  in the opposite direction, and then both rounds once more.</pre>
+<h3>B. SAVED GAMES</h3>
+<pre>- After the start the game asks: new game, or load a saved one.
+- 8 slots and one automatic save. In the Speed Shop press S to save and L
+  to load.
+- Esc during the game offers loading a saved game (L) besides the exit to
+  DOS.</pre>
+<h3>C. OPPONENTS</h3>
+<pre>- The computer trucks no longer speed up when you lead or slow down when
+  you are behind. Each of them drives the whole race at its own level. The
+  difficulty still grows from race to race as before.</pre>
+<h3>D. SPEED SHOP</h3>
+<pre>- K buys a credit for $200,000, up to 9 credits.
+- Nitro is limited to 40, the full bar in the shop. The limit also applies
+  to nitro picked up on the track.</pre>
+<h3>E. ENDING</h3>
+<pre>- After 64 races the game shows a table with the total winnings and asks
+  whether to quit. N starts a new game.</pre></section>
+<section id="s4"><h2>4. CREDITS</h2>
+<pre>- Original game: Ivan "Ironman" Stewart's Super Off Road, Leland
+  Corporation (arcade, 1989), Virgin Games (DOS, 1990).
+- The 8 new tracks: Super Off Road Track-Pak, Leland Corporation (arcade,
+  1989), converted to the format of the DOS version.
+- Game modifications: Hovnik.</pre></section>
+<section id="s5"><h2>5. TECHNICAL</h2>
+<pre>- GAME.EXE: 4 bytes from offset 2753h (8A 45 3C 3A -&gt; 32 C0 EB 1C).
+- IRONMAN.COM is a new launcher. It starts GAME.EXE and makes all other
+  changes in memory only. GO.BAT starts it.
+- TRACKS16.DAT, TPACK0-7.XX and TPCONTR0-7.XX hold the data of the new
+  tracks and of the opposite direction.
+- TRACKS16.DAT is stored as a BPS patch against GAME.EXE, POLY.BIN and
+  QUAD.BIN joined together. All files are checked by MD5.</pre></section>
+</div>
+</main>
+<footer><div class="wrap">
+<p>Unofficial fan modifications by Hovnik. The downloads contain no original game files: you need your own copy of
+each game. All games, names and trademarks belong to their respective owners.</p>
+<p class="prompt">C:\&gt; EXIT</p>
+</div></footer>
+</body>
+</html>
