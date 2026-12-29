@@ -18,20 +18,23 @@
 <div class="game-top">
 <div class="game-info">
 <h1>FIFA International Soccer</h1>
-<p class="sub">640x400 gameplay patch (PC, DOS) &middot; Version 1.0 (December 2026) &middot; Author: Hovnik</p>
+<p class="sub">640x400 gameplay patch (PC, DOS) &middot; Version 1.1 (December 2026) &middot; Author: Hovnik</p>
 <div class="tags"><span class="tag">EA Sports 1994</span><span class="tag">DOS</span></div>
 <div class="intro"><p>This patch shows the match of FIFA International Soccer (EA Sports, 1994) at 640x400 - four times as much of the pitch on screen - and changes the AI, the controls and the team rosters. It contains only the differences from the original program, so you must own the original game.</p></div>
-<div class="download"><a class="btn" href="FIFA93_patch_1.0.zip" download>Download <small>101 KB, v1.0</small></a><div class="meta">FIFA93_patch_1.0.zip &middot; SHA-256 <code>44775786988c0a02b610f4d8cd2aea1d49ed482729eee69b30a61933a6dcab53</code></div></div>
+<div class="download"><a class="btn" href="FIFA93_patch_1.1.zip" download>Download <small>340 KB, v1.1</small></a><div class="meta">FIFA93_patch_1.1.zip &middot; SHA-256 <code>1ebb57f580b8e11fceb6388b7c4cfffb4dcae72f4e20a7da9ab95f93dbc8eb0e</code></div></div>
 </div>
 <figure class="screen"><a class="shot" href="fifa.jpg"><img src="fifa.jpg" alt="The match at 640x400"></a><figcaption>The match at 640x400</figcaption></figure>
 </div>
 <ul class="toc"><li><a href="#s1">Requirements</a></li><li><a href="#s2">Installation</a></li><li><a href="#s3">What the patch changes</a></li><li><a href="#s4">Credits</a></li><li><a href="#s5">Technical</a></li></ul>
 <div class="doc">
 <section id="s1"><h2>1. REQUIREMENTS</h2>
-<pre>- FIFA International Soccer for DOS, the version whose fifa.exe has
-  816,980 bytes (MD5 e45b81f34ea8692664c350d7dfeb1c1e); its files are dated
-  24 December 1996. Other versions (the 1994 floppy release, the CD-ROM
-  release with speech) have a different fifa.exe and are not supported.
+<pre>- FIFA International Soccer for DOS in one of these versions:
+    a) fifa.exe with 816,980 bytes, files dated 24 December 1996
+       (MD5 e45b81f34ea8692664c350d7dfeb1c1e),
+    b) the 1994 CD release, fifa.exe with 856,244 bytes
+       (MD5 a505cd7c09adf70895c8ea6cd3258618) - new in 1.1,
+    c) the game with version 1.0 of this patch installed.
+  Other versions, such as the floppy release, are not supported.
 - The game looks for a CD-ROM drive. In the tested set-up the
   FIFA International Soccer CD image is mounted as drive D: (see the
   included configuration).
@@ -41,7 +44,9 @@
   emulators, plain DOSBox or other configurations are not tested.
 - Windows: nothing else. Linux / macOS: Python 3.</pre></section>
 <section id="s2"><h2>2. INSTALLATION</h2>
-<pre>1) Install the game, e.g. into C:\GAMES\FIFA.
+<pre>1) Install the game, e.g. into C:\GAMES\FIFA. With the 1994 CD release copy
+   the whole FIFA folder from the CD to the hard disk.
+   If you have version 1.0 of the patch, just install 1.1 over it.
 2) Unzip the patch anywhere (not into the game folder).
 3) Run INSTALL_PATCH.bat and type the game folder - the folder with
    fifa.exe (or drag the folder onto INSTALL_PATCH.bat with the mouse).
@@ -57,9 +62,9 @@ Linux / macOS:
       python3 patch.py /path/to/game
 
 Uninstall: UNINSTALL_PATCH.bat (or python3 patch.py /path/to/game --undo).
-The patch keeps the original fifa.exe in the game folder, in the subfolder
-"backup_before_patch", and uninstalling puts it back. Running the patch
-again does no harm. Settings (fifa.cfg) and replays are not touched.</pre></section>
+The patch keeps the original files in the game folder, in the subfolder
+"backup_before_patch", and uninstalling puts them back. Running the patch
+again does no harm. Settings (fifa.cfg) and your own replays are not touched.</pre></section>
 <section id="s3"><h2>3. WHAT THE PATCH CHANGES</h2>
 <h3>A. 640x400 MATCH SCREEN</h3>
 <pre>- The match is drawn at 640x400 (VESA) instead of 320x200. Players, ball
@@ -73,8 +78,9 @@ again does no harm. Settings (fifa.cfg) and replays are not touched.</pre></sect
   toss) and selectors keep their original size and sit in the centre of
   the screen; the message bar is at the bottom centre.</pre>
 <h3>B. TEAM-MATES AND OPPONENTS (AI)</h3>
-<pre>- In open play the whole team shifts a quarter of the way towards the
-  ball and moves as a block.
+<pre>- In open play the team shifts slightly towards the ball (about 6 % of the
+  way) and keeps its shape. In version 1.0 it was 25 %, which crowded the
+  players around the ball.
 - When a team-mate has the ball, the others run forward to offer
   themselves for a pass.
 - Players no longer re-aim all the time: small changes of their target
@@ -91,32 +97,38 @@ again does no harm. Settings (fifa.cfg) and replays are not touched.</pre></sect
 - Passing: the pass goes to the team-mate best lined up with the direction
   you face - on long passes ahead of him along his run, with enough pace
   to reach him. With nobody in that direction it goes into space as
-  before.</pre>
+  before. Version 1.1 looks for him in a narrower angle (22 degrees to each
+  side instead of 34), so the pass goes more where you aim.
+- Version 1.1 gives your player back the turning of the original game.</pre>
 <h3>D. BALL CONTROL</h3>
 <pre>- Tackling: a player can take the ball only when he is closer to it than
   the player who has it - no more stealing it from behind.
-- Dribbling: the player on the ball runs at a steady 29/32 of his top
-  speed instead of slowing down with every touch, and pushes the ball a
-  little further ahead.</pre>
+- Dribbling: running speed with the ball and the distance the ball is pushed
+  ahead are those of the original game again (version 1.0 changed both).</pre>
 <h3>E. TEAMS</h3>
 <pre>- Updated rosters: player names and player data, line-ups, tactics,
   kits / ratings and coach names of the national teams (Wales and the
-  EA All Stars keep the original ones).</pre></section>
+  EA All Stars keep the original ones).</pre>
+<h3>F. 1994 CD RELEASE ONLY</h3>
+<pre>- The game is also brought up to the later release (version a above): its
+  program, texts, pitch and advertising boards, crowd sound and sample
+  replays.</pre></section>
 <section id="s4"><h2>4. CREDITS</h2>
 <pre>- Original game: FIFA International Soccer, EA Sports / Electronic Arts
   (1994).
 - Game modifications: Hovnik.</pre></section>
 <section id="s5"><h2>5. TECHNICAL</h2>
-<pre>- Only fifa.exe is changed. The original fifa.exe is a Phar Lap TNT
+<pre>- Only fifa.exe is changed (on the 1994 CD release also 21 other files, the
+  sample replays included). The original fifa.exe is a Phar Lap TNT
   program whose code is packed and encrypted. The patcher first unpacks
   and decrypts it; the patch is made against the original file with this
   decrypted image appended, so it holds only the changes (the new code,
-  the 640x400 renderer and the roster data) and no original game code.
+  the 640x400 renderer and the roster data). The part for the 1994 CD
+  release also holds the differences between the two releases of the game.
 - The patched fifa.exe is stored decrypted (the decryption step at start-up
   is replaced by a jump to the game) with the new code added at its end.
-- The patch is in BPS format (data\fifa.exe.bps). Every step is checked
-  (MD5 and CRC32): the original fifa.exe, the decrypted image and the
-  result.</pre></section>
+- The patches are in BPS format (data\*.bps). Every step is checked
+  (MD5 and CRC32): the original files, the decrypted image and the result.</pre></section>
 </div>
 </main>
 <footer><div class="wrap">
