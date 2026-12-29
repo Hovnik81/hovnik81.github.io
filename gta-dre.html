@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grand Theft Auto: Definitive Retro Edition - Czech + tweaks</title>
+<meta name="description" content="A Czech translation and gameplay tweaks for Grand Theft Auto: Definitive Retro Edition 1.98 (GTA, London 1969 and London 1961). A background patcher translates the menus and messages into Czech at runtime and adds camera zoom with look-ahead, real car speeds and masses, the Direct3D 9 renderer and several bug fixes. You need your own copy of the Definitive Retro Edition.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0b16'/%3E%3Crect x='2' y='2' width='28' height='28' fill='none' stroke='%23ff3ea5' stroke-width='2'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='20' font-weight='700' text-anchor='middle' fill='%233ee8ff'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html">Hovnik<span>/</span>mods<span class="cursor"></span></a>
+<nav><a href="index.html#how">How to install</a></nav>
+</div></header>
+<main class="wrap">
+<a class="back" href="index.html">&larr; All mods</a>
+<div class="game-top">
+<div class="game-info">
+<h1>Grand Theft Auto: Definitive Retro Edition</h1>
+<p class="sub">Czech translation &amp; gameplay tweaks (PC, Windows) &middot; Version 1.0 (December 2026) &middot; Author: Hovnik</p>
+<div class="tags"><span class="tag">Definitive Retro Edition</span><span class="tag">DMA Design 1997-99</span><span class="tag">Windows</span></div>
+<div class="intro"><p>This add-on for &quot;Grand Theft Auto: Definitive Retro Edition&quot; 1.98 (GTA, London 1969 and London 1961, the modern Windows edition of the first GTA) translates all three games and the launcher into Czech and adds a number of gameplay tweaks. A small background program started by the launcher translates the menus and messages at runtime and changes the camera, the cars and the graphics engine on the fly. It replaces the launcher with a Czech one and adds that background patcher &ndash; so you need your own copy of the Definitive Retro Edition 1.98 (PL release) and Python 3.</p></div>
+<div class="download"><a class="btn" href="GTA_DRE_patch_1.0.zip" download>Download <small>5.43 MB, v1.0</small></a><div class="meta">GTA_DRE_patch_1.0.zip &middot; SHA-256 <code>68c4c8559287f65b28198c61e576f77f47bc499139333850fbd3700dc1e8e839</code></div></div>
+</div>
+<figure class="screen"><a class="shot" href="gta-dre.jpg"><img src="gta-dre.jpg" alt="Grand Theft Auto: Definitive Retro Edition with the camera zoomed out"></a><figcaption>More of the city on screen with the zoomed-out camera</figcaption></figure>
+</div>
+<ul class="toc"><li><a href="#s1">Requirements</a></li><li><a href="#s2">Installation</a></li><li><a href="#s3">What the patch changes</a></li><li><a href="#s4">Credits</a></li><li><a href="#s5">Technical</a></li></ul>
+<div class="doc">
+<section id="s1"><h2>1. REQUIREMENTS</h2>
+<pre>- Grand Theft Auto: Definitive Retro Edition 1.98 (PL release), installed in
+  its own folder (the folder with GTA1.exe and the folder Data).
+- Python 3 for Windows (python.org) - the background patcher is started with
+  pythonw and needs it. Without Python the games still run, but the Czech
+  texts and the camera / car tweaks do not.
+- The patch is for version 1.98. Do not use it on another version.</pre></section>
+<section id="s2"><h2>2. INSTALLATION</h2>
+<pre>1) Close the game and the launcher.
+2) Unzip the patch anywhere (not into the game folder).
+3) Right-click install.ps1 and choose "Run with PowerShell", or run:
+     powershell -ExecutionPolicy Bypass -File install.ps1
+   The script finds the game, copies the original files it replaces into the
+   subfolder "_patch_zaloha_&lt;date&gt;" of the game folder, and installs the patch.
+4) Start the game as usual with the launcher (GTA1.exe).
+
+Uninstall: copy the contents of "_patch_zaloha_&lt;date&gt;" back into the game folder.
+Saved games, player profiles, scores and screenshots are not touched.</pre></section>
+<section id="s3"><h2>3. WHAT THE PATCH CHANGES</h2>
+<pre>- Czech translation of all three games (GTA, London 1969, London 1961) and
+  of the launcher. The in-game and menu texts are translated at runtime by
+  the background patcher, not by replacing the game's own text files.
+- Camera: a higher zoom on foot and in vehicles, and a "look-ahead" that
+  leads the camera in the direction you are driving, so you see more of the
+  road ahead.
+- Cars: the real top speeds and masses of every car model, a gentler
+  acceleration curve (a car pulls weakly from a standstill and reaches full
+  power near its top speed) and weaker brakes.
+- Graphics engine set to Direct3D 9 (compatibility mode) for all three games
+  for better stability on modern Windows.
+- Bug fixes: a crash after hitting a motorbike; a London 1961 save that would
+  not load after finishing a mission; and stuck arrow-key controls (the
+  patcher's virtual gamepad no longer leaves a direction latched if its
+  thread hits a hiccup).
+- The launcher starts the background patcher automatically; it attaches to
+  the running game and makes the changes in memory.</pre></section>
+<section id="s4"><h2>4. CREDITS</h2>
+<pre>- Original games: Grand Theft Auto, GTA London 1969 and GTA London 1961,
+  DMA Design / BMG Interactive / Rockstar Games, 1997-1999.
+- Grand Theft Auto: Definitive Retro Edition: its own authors.
+- Czech translation and gameplay tweaks: Hovnik.</pre></section>
+<section id="s5"><h2>5. TECHNICAL</h2>
+<pre>- Changed / added files: GTA1.exe (the Czech launcher), the Definitive Retro
+  Edition configuration files of the three games (GTA Definitive Retro
+  Edition.ini, ddraw.ini, scripts\GTA1DRE.ini and the language files), and the
+  background patcher GTA1_zoom.pyw together with GTA1_cz_texts.json and
+  GTA1_london_mass.json.
+- The patcher (GTA1_zoom.pyw) attaches to the running game and writes into its
+  memory: it hooks the ddraw zoom and the camera, replaces the menu and
+  message texts with Czech ones, rewrites the car records (top speed, mass,
+  engine curve, brakes) and installs a virtual gamepad for the controls. It
+  does not change the game's own data files on disk.
+- The renderer and resolution are stored per game in the launcher's
+  configuration (Renderer = Direct3D 9).
+- 20 files in total; no original game data is included, so you need your own
+  copy of the Definitive Retro Edition.</pre></section>
+</div>
+</main>
+<footer><div class="wrap">
+<p>Unofficial fan modifications by Hovnik. The downloads contain no original game files: you need your own copy of
+each game. All games, names and trademarks belong to their respective owners.</p>
+<p class="prompt">C:\&gt; EXIT</p>
+</div></footer>
+</body>
+</html>

@@ -18,15 +18,29 @@
 <div class="game-top">
 <div class="game-info">
 <h1>NHL Hockey 97</h1>
-<p class="sub">Patch for NHL Hockey 95 (PC, DOS) &middot; Version 1.0 (December 2026) &middot; Author: Hovnik</p>
+<p class="sub">Patch for NHL Hockey 95 (PC, DOS) &middot; Version 1.1 (December 2026) &middot; Author: Hovnik</p>
 <div class="tags"><span class="tag">NHL Hockey 95</span><span class="tag">EA Sports 1994</span><span class="tag">DOS</span></div>
 <div class="intro"><p>This patch turns the original NHL Hockey 95 (EA Sports, 1994) into the 1996/97 season and adds dozens of changes to gameplay, goalies, AI, the league and the season simulation. It contains only the differences from the original, so you must own the original game (the NHL Hockey 95 CD).</p></div>
-<div class="download"><a class="btn" href="NHL97_patch_1.0.zip" download>Download <small>8.7 MB, v1.0</small></a><div class="meta">NHL97_patch_1.0.zip &middot; SHA-256 <code>a472783c7c53b706059e6ee9be3a9d9dabfb8f2ac03eebe50da94e9622c3296a</code></div></div>
+<div class="download"><a class="btn" href="NHL97_patch_1.1.zip" download>Download <small>8.7 MB, v1.1</small></a><div class="meta">NHL97_patch_1.1.zip &middot; SHA-256 <code>79259533dfe565f4cb6cadb8549ae412d5b7db0c1c04fbe176bdbb679dee6a4a</code></div></div>
 </div>
 <figure class="screen"><a class="shot" href="nhl97.jpg"><img src="nhl97.jpg" alt="A goal with the scorer and assists"></a><figcaption>A goal with the scorer and assists</figcaption></figure>
 </div>
-<ul class="toc"><li><a href="#s1">Requirements</a></li><li><a href="#s2">Installation</a></li><li><a href="#s3">What the patch changes</a></li><li><a href="#s4">Credits</a></li><li><a href="#s5">Technical</a></li></ul>
+<ul class="toc"><li><a href="#new">New in 1.1</a></li><li><a href="#s1">Requirements</a></li><li><a href="#s2">Installation</a></li><li><a href="#s3">What the patch changes</a></li><li><a href="#s4">Credits</a></li><li><a href="#s5">Technical</a></li></ul>
 <div class="doc">
+<section id="new"><h2>NEW IN VERSION 1.1</h2>
+<pre>- The "Loading, please wait" picture is gone; the screen is just black while
+  the game loads.
+- The wait at the end of a period and at the end of the game is half as long.
+- Screen fades in the menus and statistics are twice as fast, and the player
+  card opened from the league stats now fades like the other screens.
+- On long shots (from about the blue line and farther) the posts are slightly
+  wider on the outside, so such shots hit them more often. The goal opening is
+  as big as before.
+- A quick tapped forehand shot right after a backhand stance is no longer
+  weakened.
+- Switching players on defence picks the player nearest to the puck (1.0 also
+  counted which way he was facing).
+Only HOCKEY.EXE has changed since version 1.0.</pre></section>
 <section id="s1"><h2>1. REQUIREMENTS</h2>
 <pre>- The original NHL Hockey 95 PC CD (or its ISO/BIN image).
 - DOSBox-X (<a href="https://dosbox-x.com">https://dosbox-x.com</a>). The 384x240 widescreen picture needs the
@@ -64,7 +78,10 @@ The patch keeps the original files in the game folder, in the subfolder
 again does no harm: files that are already done are skipped.
 
 The patch does not change leagues in progress (*.LP folders) or the sound
-setup (NHL.CFG). Because of the new rosters, start a new league.</pre></section>
+setup (NHL.CFG). Because of the new rosters, start a new league.
+
+Upgrading from version 1.0: first run UNINSTALL_PATCH.bat of version 1.0, then
+INSTALL_PATCH.bat of version 1.1. Leagues in progress stay in the game folder.</pre></section>
 <section id="s3"><h2>3. WHAT THE PATCH CHANGES</h2>
 <h3>A. 1996/97 SEASON (game data)</h3>
 <pre>- 1996/97 rosters, up to 27 players per team, updated ratings, career
@@ -118,9 +135,6 @@ setup (NHL.CFG). Because of the new rosters, start a new league.</pre></section>
   no full windup and weaker one-timers).
 - A forehand shot is up to 5 % stronger or weaker by how the shooter is
   turned to the goal; backhand unchanged.
-- A quick forehand shot right after a backhand stance (within 0.5 s): a
-  tapped shot is up to 17 % weaker, the longer you hold, the smaller the
-  penalty (none at full windup). Aiming does not change.
 - Skaters are 3 % faster.
 - Short passes no longer fly at full speed (minimum by Passing), weaker
   passers sometimes hit skates, occasional "rocket" passes fixed.
@@ -128,7 +142,8 @@ setup (NHL.CFG). Because of the new rosters, start a new league.</pre></section>
 - Fewer shots over the end glass.
 - A player in the path of a hard shot or pass stops it, knocks it down or
   only tips it, by his reaction.
-- Hard shots can hit the post (a bug made this impossible in the original).</pre>
+- Hard shots can hit the post (a bug made this impossible in the original).
+  On long shots the posts are slightly wider on the outside.</pre>
 <h3>E. GOALIES</h3>
 <pre>- The glove catches (60-90 % by the Glove rating), the blocker kicks out
   (by Stick).
@@ -186,7 +201,8 @@ setup (NHL.CFG). Because of the new rosters, start a new league.</pre></section>
   twice as long.
 - Replays are smoother (every frame) and just as long; saved replays in a
   league are fixed and complete.
-- The intro video is skipped.
+- The intro video and the "Loading, please wait" picture are skipped.
+- The wait at the end of a period and at the end of the game is half as long.
 - The game summary is clearer (like the Out of Town page).</pre>
 <h3>I. OUT-OF-TOWN SCORES AND HIGHLIGHTS</h3>
 <pre>- Between periods you see the real scores of the day's other games so far
@@ -208,6 +224,7 @@ setup (NHL.CFG). Because of the new rosters, start a new league.</pre></section>
   clicking a game opens a window with its goals. The goals of every league
   game are saved (GOALS.LOG / GOALS.DAT in the league folder).
 - League stats: clicking a player opens his card.
+- Screen fades in the menus and statistics are twice as fast.
 - Scouting report: the Simulate button simulates your game (in the
   playoffs too).
 - Playoffs: the other series are played alongside yours.

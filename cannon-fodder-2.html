@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cannon Fodder 2 - Gameplay patch (PC, DOS)</title>
-<meta name="description" content="This patch adds keyboard squad control, a phase restart, rank-based weapons, a start-of-phase grace period and bug fixes to Cannon Fodder 2 (Sensible Software, 1994).">
+<meta name="description" content="This patch adds keyboard squad control, a phase restart, rank-based weapons, a start-of-phase grace period, better hostages and bug fixes to Cannon Fodder 2 (Sensible Software, 1994).">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0b16'/%3E%3Crect x='2' y='2' width='28' height='28' fill='none' stroke='%23ff3ea5' stroke-width='2'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='20' font-weight='700' text-anchor='middle' fill='%233ee8ff'%3EH%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -18,10 +18,10 @@
 <div class="game-top">
 <div class="game-info">
 <h1>Cannon Fodder 2</h1>
-<p class="sub">Gameplay patch (PC, DOS) &middot; Version 1.0 (December 2026) &middot; Author: Hovnik</p>
+<p class="sub">Gameplay patch (PC, DOS) &middot; Version 1.1 (December 2026) &middot; Author: Hovnik</p>
 <div class="tags"><span class="tag">Sensible Software 1994</span><span class="tag">DOS</span></div>
-<div class="intro"><p>This patch adds keyboard squad control, a phase restart, rank-based weapons, a start-of-phase grace period and bug fixes to Cannon Fodder 2 (Sensible Software, 1994). It contains only the differences from the original program, so you must own the original game.</p></div>
-<div class="download"><a class="btn" href="CannonFodder2_patch_1.0.zip" download>Download <small>85 KB, v1.0</small></a><div class="meta">CannonFodder2_patch_1.0.zip &middot; SHA-256 <code>f5e72232ce07fd0b0eb9c85f6b18cedf935e7c2505464d2c2313e3ab031271e2</code></div></div>
+<div class="intro"><p>This patch adds keyboard squad control, a phase restart, rank-based weapons, a start-of-phase grace period, better hostages and bug fixes to Cannon Fodder 2 (Sensible Software, 1994). It contains only the differences from the original program, so you must own the original game.</p></div>
+<div class="download"><a class="btn" href="CannonFodder2_patch_1.1.zip" download>Download <small>87 KB, v1.1</small></a><div class="meta">CannonFodder2_patch_1.1.zip &middot; SHA-256 <code>f7d12d0e8ac574c45f89cac6f3a2e12220f50a9adb902ca5da5c004a20a4bf11</code></div></div>
 </div>
 <figure class="screen"><a class="shot" href="cannon-fodder-2.jpg"><img src="cannon-fodder-2.jpg" alt="In a mission"></a><figcaption>In a mission</figcaption></figure>
 </div>
@@ -31,9 +31,10 @@
 <pre>- Cannon Fodder 2 for DOS: the GOG version or the original DOS release. The patch
   works with this CANNON.EXE: 98,791 bytes, the same file in the GOG and the CD version.
 - DOSBox-X (<a href="https://dosbox-x.com">https://dosbox-x.com</a>).
-  The patch was tested in DOSBox-X 2026.10.01 on Windows with the included
-  CannonFodder2-dosbox-x.conf - the exact configuration used for testing. Other emulators,
-  plain DOSBox or the DOSBox bundled by GOG are not tested.
+  Made with DOSBox-X 2026.10.01 on Windows and the included
+  CannonFodder2-dosbox-x.conf. Other emulators, plain DOSBox or the
+  DOSBox bundled by GOG are not tested. The 1.1 changes were checked in the
+  program code and by simulation, not yet by playing through the game.
 - Windows: nothing else. Linux / macOS: Python 3.</pre></section>
 <section id="s2"><h2>2. INSTALLATION</h2>
 <pre>1) Install the game (e.g. from GOG), e.g. into C:\GAMES\Cannon Fodder 2.
@@ -43,10 +44,12 @@
 4) Start DOSBox-X with the included CannonFodder2-dosbox-x.conf (change only the
    "mount c:" line at its end to your game folder), e.g.:
       dosbox-x.exe -conf CannonFodder2-dosbox-x.conf
-   Use this configuration as it is: the game was tested only with it.
 
 Linux / macOS:
       python3 patch.py /path/to/game
+
+Upgrading from version 1.0: run UNINSTALL_PATCH.bat first, then
+INSTALL_PATCH.bat.
 
 Uninstall: UNINSTALL_PATCH.bat (or python3 patch.py /path/to/game --undo).
 The patch keeps the original CANNON.EXE in the game folder, in the subfolder
@@ -66,12 +69,21 @@ again does no harm. Saved games (*.CF) are not touched.</pre></section>
 <h3>B. MISSIONS</h3>
 <pre>- Debriefing and the hill / recruits / save screen after EVERY phase, not
   only after a whole mission.
-- 5 seconds of grace at the start of every phase (and after F1): all enemy
-  soldiers, vehicles, helicopters, turrets and doors are frozen and cannot
-  fire; your squad moves and fires normally.
+- 4 to 5 seconds of grace at the start of every phase (and after a restart),
+  counted in real time from the moment you get control: all enemy soldiers,
+  vehicles, tanks, helicopters and turrets are frozen and cannot fire; your
+  squad moves and fires normally. Hostages and natives stand still too.
+  (Fixed in 1.1: in 1.0 the protection ended almost at once.)
 - Enemy doors, huts, bunkers and holes release one soldier per opening
   (originally up to three).</pre>
-<h3>C. SOLDIERS AND WEAPONS</h3>
+<h3>C. HOSTAGES (new in 1.1)</h3>
+<pre>- Hostages walk faster (speed 20 instead of 12), so they keep up better.
+- A hostage no longer randomly forgets the soldier he follows. If that
+  soldier dies, he looks for another one.
+- Hostages look for the rescue tent more often (every 80 game ticks instead
+  of 200).
+- They still walk in a straight line and can get stuck behind a corner.</pre>
+<h3>D. SOLDIERS AND WEAPONS</h3>
 <pre>- Weapons follow each soldier's OWN rank (range, bullet speed, spread, fire
   delay); originally the whole squad used the rank of its first living
   soldier.
@@ -84,7 +96,7 @@ again does no harm. Saved games (*.CF) are not touched.</pre></section>
   them sharing one soldier's rate.
 - The kill counter of each soldier goes up to 9999 (was 999); the hill
   shows 4 digits.</pre>
-<h3>D. BUG FIXES</h3>
+<h3>E. BUG FIXES</h3>
 <pre>- The grenade and rocket counters in the side panel now redraw correctly
   for squads 2 and 3.</pre></section>
 <section id="s4"><h2>4. CREDITS</h2>
