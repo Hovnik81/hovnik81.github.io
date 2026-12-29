@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X-COM: Terror From the Deep - Enhanced edition</title>
+<meta name="description" content="This mod for X-COM: Terror From the Deep (MicroProse, 1995) adds a preparation phase before the campaign, stores, research and production shared by all bases, faster submarines, an aquanaut appearance editor and better recruits, removes molecular control and fixes the dead ends of the research.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0b16'/%3E%3Crect x='2' y='2' width='28' height='28' fill='none' stroke='%23ff3ea5' stroke-width='2'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='20' font-weight='700' text-anchor='middle' fill='%233ee8ff'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html">Hovnik<span>/</span>mods<span class="cursor"></span></a>
+<nav><a href="index.html#how">How to install</a></nav>
+</div></header>
+<main class="wrap">
+<a class="back" href="index.html">&larr; All mods</a>
+<div class="game-top">
+<div class="game-info">
+<h1>X-COM: Terror From the Deep</h1>
+<p class="sub">Enhanced edition &middot; Version 1.0 (December 2026) &middot; Modifications: Hovnik</p>
+<div class="tags"><span class="tag">MicroProse 1995</span><span class="tag">OpenXcom</span><span class="tag">Windows</span></div>
+<div class="intro"><p>This mod for X-COM: Terror From the Deep (MicroProse, 1995) adds a preparation phase before the campaign, stores, research and production shared by all bases, faster submarines, an aquanaut appearance editor and better recruits, removes molecular control and fixes the dead ends of the research.</p><p>It runs in a modified OpenXcom Extended that is part of the download. The installer builds the mod from your own copy of the game.</p></div>
+<div class="download"><a class="btn" href="XCOM_TFTD_Enhanced_1.0.zip" download>Download <small>36.0 MB, v1.0</small></a><div class="meta">XCOM_TFTD_Enhanced_1.0.zip &middot; SHA-256 <code>92e1a1bd5ebacb43c1855a13df3e1be5a5a9adaf223419a373ea420c1a77630c</code></div><div class="meta">Source code of the program (GPL-3.0): <a href="XCOM_engine_source_1.0.zip" download>XCOM_engine_source_1.0.zip</a>, 9.2 MB</div></div>
+</div>
+<figure class="screen"><a class="shot" href="xcom-tftd.png"><img src="xcom-tftd.png" alt="Defending a base: the submarines now stand in their pens"></a><figcaption>Defending a base: the submarines now stand in their pens</figcaption></figure>
+</div>
+<ul class="toc"><li><a href="#s1">Requirements</a></li><li><a href="#s2">Installation</a></li><li><a href="#s3">What is changed</a></li><li><a href="#s4">Good to know</a></li><li><a href="#s5">Credits and licences</a></li></ul>
+<div class="doc">
+<section id="s1"><h2>1. REQUIREMENTS</h2>
+<pre>- The original data of X-COM: Terror From the Deep.
+  Give the folder that has GEODATA, MAPS, TERRAIN, UFOGRAPH, UNITS and others in
+  it, or any folder above it. On Steam it is
+  ...\steamapps\common\X-COM Terror from the Deep\TFD
+- Windows 10 or 11, 64-bit, and about 200 MB on the disk.
+- Nothing else. OpenXcom, Python or DOSBox are not needed.
+- Optional: UFO: Enemy Unknown (X-COM: UFO Defense). If you have it, its faces
+  can be used for aquanauts too.</pre></section>
+<section id="s2"><h2>2. INSTALLATION</h2>
+<pre>1) Unzip the package anywhere, e.g. to C:\GAMES. Do not unzip it into the folder
+   of the original game or of another OpenXcom.
+2) Run INSTALL_PATCH.bat in the folder XCOM_TFTD_Enhanced and type the folder of
+   the original game, or drag that folder onto INSTALL_PATCH.bat.
+   When it asks for UFO: Enemy Unknown and you do not have it, press Enter.
+   Games installed by Steam in the usual place are found by themselves.
+3) The installer compares your files with the tested version (MD5), copies the
+   data it needs into the package and builds the mod from them. It takes about
+   one minute.
+4) Start the game with PLAY.bat.
+
+The original game is only read, nothing in it is changed. The package is a
+complete OpenXcom with its own settings and saved games (OpenXcom\user), so an
+OpenXcom you already have, its mods and its saved games stay as they are.
+
+Windows may warn about an unknown publisher, because the files are not signed.
+
+Uninstall: delete the folder. To move the game elsewhere, move the whole folder.</pre></section>
+<section id="s3"><h2>3. WHAT IS CHANGED</h2>
+<h3>A. THE START</h3>
+<pre>- A new game starts with the time stopped and no base given: you choose the
+  place, put the air lock where you like and build and buy everything
+  yourself.
+- While the time is stopped, buildings, purchases and transfers are ready at
+  once. They cost the usual money, and you cannot go below zero. The phase ends
+  when you start the clock; the game asks before that.
+- The start is with $ 10 million. The monthly funding is the original one
+  (about $ 6 million).</pre>
+<h3>B. BASES</h3>
+<pre>- General stores and alien containment are common to all bases: the capacity
+  adds up and everything is available everywhere.
+- Research and manufacture are common too: scientists, engineers, laboratories
+  and workshops of all bases work on one list.
+- When a base is attacked, the submarines that are at home stand in their pens.
+  The Barracuda and Manta got their own models for it.</pre>
+<h3>C. SUBMARINES AND INTERCEPTIONS</h3>
+<pre>- Top speeds are 1.5 times higher, except the Leviathan (original) and the
+  Hammerhead: Triton 1185, Barracuda 3600, Manta 6900, Hammerhead 4850.
+- Hulls: Triton 120, Barracuda 160, Hammerhead 960, Manta 1250, Leviathan 400.
+- The Barracuda can attack at any depth.
+- The attack mode matters: a cautious attack is less accurate and slower, but
+  the enemy hits you half as often; an aggressive one is faster and more
+  accurate, and so is the enemy.
+- The big enemy ships shoot further than most of your weapons, but every enemy
+  ship does only a fifth of the original damage.
+- Refuelling and rearming take half the time, a full repair at most a week.
+- The dogfight window shows the distance in kilometres and the damage of your
+  craft in per cent.</pre>
+<h3>D. AQUANAUTS</h3>
+<pre>- Recruits have 6 points more in every skill except bravery. Skills grow half as
+  fast as in the original, but up to 150 (bravery to 100).
+- The new button Appearance on the aquanaut's card changes the sex, hairstyle,
+  colour of the hair and colour of the skin; with
+  the data of UFO: Enemy Unknown there are eight faces for each sex, without
+  them four.
+- One aquanaut can belong to the crews of several craft; the one that leaves
+  first takes them.
+- The crew stands in the transport in a random order on every mission, so the
+  same aquanaut is not always first at the door. A layout you save is kept.</pre>
+<h3>E. BATTLES</h3>
+<pre>- No molecular control at all, for you or for the aliens.
+- A stunned alien sleeps until the end of the mission.
+- Aliens use reaction fire only when an aquanaut moves, not when one shoots,
+  throws or kneels. Your aquanauts react as before.
+- Everybody walks and turns about three times faster on the screen.
+- Triscenes have half the armour. Lobstermen are twice as sensitive to the
+  weapons they resist.
+- The difficulty levels are those of UFO: Enemy Unknown, which are milder.</pre>
+<h3>F. RESEARCH AND SALVAGE</h3>
+<pre>- A thing you had once can be researched even after you sold it. The same holds
+  for live aliens, and an interrogation does not use the prisoner up.
+- Interrogations that would tell nothing new are not offered.
+- Dead ends are gone: Aqua Plastics no longer need a Deep One corpse, Ion Armour
+  does not need a live Deep One, and any alien commander opens the way to the
+  Leviathan and T'leth. The Ufopaedia says whom to capture.
+- T'leth opens only when everything useful is invented.
+- An alien submarine destroyed in an interception leaves about half of the
+  zrbite and aqua plastics that a mission at its crash site would bring.
+- Part of the zrbite of the bigger ones survives a crash.</pre></section>
+<section id="s4"><h2>4. GOOD TO KNOW</h2>
+<pre>- The texts are complete in English and Czech. In other languages the new texts
+  are in English.
+- Saved games of the original game, or of OpenXcom without this mod, are not
+  meant for this mod. Start a new campaign.
+- The installer was tested with one release of the original game. If yours
+  differs, it says so and builds the mod anyway; if an important file is
+  missing, it stops and names it.
+- Other OXCE mods can be put into OpenXcom\user\mods, but they were not tested
+  with this one.
+- The mod needs the changed program in the package. It does not work in the
+  ordinary OXCE.</pre></section>
+<section id="s5"><h2>5. CREDITS AND LICENCES</h2>
+<pre>- OpenXcom: the OpenXcom developers, GPL-3.0, <a href="https://openxcom.org">https://openxcom.org</a>
+- OpenXcom Extended 8.7.1 (OXCE): Meridian, Yankes and contributors, GPL-3.0,
+  <a href="https://github.com/MeridianOXC/OpenXcom">https://github.com/MeridianOXC/OpenXcom</a>
+- The mod, its generator and the changes of the program: Hovnik, GPL-3.0.
+- UFO: Enemy Unknown and X-COM: Terror From the Deep: Mythos Games and
+  MicroProse. No file of these games is in the package.
+- Python, NumPy, Pillow, PyYAML and Shapely are used by the installer. All
+  licences are listed in LICENSES.txt.
+
+This is an unofficial build. Please do not report its problems to the authors
+of OpenXcom or OXCE.
+
+The complete source code of the changed program, with the changes against
+OXCE 8.7.1 as changes.patch, is here:
+<a href="https://hovnik81.github.io/XCOM_engine_source_1.0.zip">https://hovnik81.github.io/XCOM_engine_source_1.0.zip</a>
+The generator of the mod is in OpenXcom\_modtools as readable Python files.</pre></section>
+</div>
+</main>
+<footer><div class="wrap">
+<p>Unofficial fan modifications by Hovnik. The downloads contain no original game files: you need your own copy of
+each game. All games, names and trademarks belong to their respective owners.</p>
+<p class="prompt">C:\&gt; EXIT</p>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X-COM: Two Fronts - UFO: Enemy Unknown + Terror From the Deep in one campaign</title>
+<meta name="description" content="This mod joins UFO: Enemy Unknown (X-COM: UFO Defense, 1994) and X-COM: Terror From the Deep (1995) into one campaign that runs in both worlds at the same time: UFOs come over land and USOs, the alien submarines, in the sea.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0b16'/%3E%3Crect x='2' y='2' width='28' height='28' fill='none' stroke='%23ff3ea5' stroke-width='2'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='20' font-weight='700' text-anchor='middle' fill='%233ee8ff'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html">Hovnik<span>/</span>mods<span class="cursor"></span></a>
+<nav><a href="index.html#how">How to install</a></nav>
+</div></header>
+<main class="wrap">
+<a class="back" href="index.html">&larr; All mods</a>
+<div class="game-top">
+<div class="game-info">
+<h1>X-COM: Two Fronts</h1>
+<p class="sub">UFO: Enemy Unknown + Terror From the Deep in one campaign &middot; Version 1.0 (December 2026) &middot; Modifications: Hovnik</p>
+<div class="tags"><span class="tag">UFO: Enemy Unknown 1994</span><span class="tag">Terror From the Deep 1995</span><span class="tag">OpenXcom</span><span class="tag">Windows</span></div>
+<div class="intro"><p>This mod joins UFO: Enemy Unknown (X-COM: UFO Defense, 1994) and X-COM: Terror From the Deep (1995) into one campaign that runs in both worlds at the same time: UFOs come over land and USOs, the alien submarines, in the sea.</p><p>It runs in a modified OpenXcom Extended that is part of the download. The installer builds the mod from your own copies of both games.</p></div>
+<div class="download"><a class="btn" href="XCOM_TwoFronts_1.0.zip" download>Download <small>36.1 MB, v1.0</small></a><div class="meta">XCOM_TwoFronts_1.0.zip &middot; SHA-256 <code>7b4a0efbc14f387c689f886b5ecda7db689eefcc78ea3509fe10cd48f229b8dd</code></div><div class="meta">Source code of the program (GPL-3.0): <a href="XCOM_engine_source_1.0.zip" download>XCOM_engine_source_1.0.zip</a>, 9.2 MB</div></div>
+</div>
+<figure class="screen"><a class="shot" href="xcom-two-fronts.png"><img src="xcom-two-fronts.png" alt="One base for both worlds: hangars on the left, sub pens on the right"></a><figcaption>One base for both worlds: hangars on the left, sub pens on the right</figcaption></figure>
+</div>
+<ul class="toc"><li><a href="#s1">Requirements</a></li><li><a href="#s2">Installation</a></li><li><a href="#s3">What is changed</a></li><li><a href="#s4">Good to know</a></li><li><a href="#s5">Credits and licences</a></li></ul>
+<div class="doc">
+<section id="s1"><h2>1. REQUIREMENTS</h2>
+<pre>- The original data of BOTH games: UFO: Enemy Unknown (X-COM: UFO Defense) and
+  X-COM: Terror From the Deep.
+  Give the folder that has GEODATA, MAPS, TERRAIN, UFOGRAPH, UNITS and others in
+  it, or any folder above it. On Steam it is
+  ...\steamapps\common\XCom UFO Defense\XCOM
+  ...\steamapps\common\X-COM Terror from the Deep\TFD
+- Windows 10 or 11, 64-bit, and about 300 MB on the disk.
+- Nothing else. OpenXcom, Python or DOSBox are not needed.</pre></section>
+<section id="s2"><h2>2. INSTALLATION</h2>
+<pre>1) Unzip the package anywhere, e.g. to C:\GAMES. Do not unzip it into the folder
+   of the original game or of another OpenXcom.
+2) Run INSTALL_PATCH.bat in the folder XCOM_TwoFronts and type the folder of
+   the original game, or drag that folder onto INSTALL_PATCH.bat.
+   It asks for both games; one folder that has both of them in it is enough too.
+   Games installed by Steam in the usual place are found by themselves.
+3) The installer compares your files with the tested version (MD5), copies the
+   data it needs into the package and builds the mod from them. It takes about
+   two minutes.
+4) Start the game with PLAY.bat.
+
+The original game is only read, nothing in it is changed. The package is a
+complete OpenXcom with its own settings and saved games (OpenXcom\user), so an
+OpenXcom you already have, its mods and its saved games stay as they are.
+
+Windows may warn about an unknown publisher, because the files are not signed.
+
+Uninstall: delete the folder. To move the game elsewhere, move the whole folder.</pre></section>
+<section id="s3"><h2>3. WHAT IS CHANGED</h2>
+<h3>A. ONE CAMPAIGN</h3>
+<pre>- The game starts on 1 January 2030 and both invasions run from the first
+  month: UFOs with the aliens, missions and bases of the first game, USOs with
+  those of the second one.
+- One globe: the land and cities of UFO, the sea bed of Terror From the Deep.
+- One X-COM: money, score, research, stores and soldiers are common.
+- A new intro (about 3 minutes, any key skips it) tells the story of the two
+  fronts.
+- The end has an order. T'leth must fall first; then the alien bases in the sea
+  fall and the USO raids stop. On the first day of the next month the way to
+  Cydonia opens, and winning there ends the game with both endings.
+- Both final missions open only when everything useful is invented. Losing or
+  giving up either of them loses the game.</pre>
+<h3>B. THE START</h3>
+<pre>- A new game starts with the time stopped and no base given: you choose the
+  place, put the access lift where you like and build and buy everything
+  yourself.
+- While the time is stopped, buildings, purchases and transfers are ready at
+  once. They cost the usual money, and you cannot go below zero. The phase ends
+  when you start the clock; the game asks before that.
+- The start is with $ 15 million. The monthly funding is the original one
+  (about $ 6 million).</pre>
+<h3>C. BASES</h3>
+<pre>- There is one kind of base. It can be built only on the coast (up to 200 km
+  from it), so it can work in both directions.
+- It holds the buildings of both games. Those that do the same (living quarters,
+  laboratory, workshop, stores, containment) are offered once.
+- Aircraft need a hangar, submarines a sub pen.
+- Radars see only UFOs, sonars only USOs.
+- General stores and alien containment are common to all bases: the capacity
+  adds up and everything is available everywhere.
+- Research and manufacture are common too: scientists, engineers, laboratories
+  and workshops of all bases work on one list.
+- When a base is attacked, buildings of Terror From the Deep look as in that
+  game, and the craft that are at home stand in their hangars and sub pens.</pre>
+<h3>D. AIRCRAFT, SUBMARINES AND WHERE THEY CAN FIGHT</h3>
+<pre>- Aircraft carry the weapons of UFO and hit only targets in the air: UFOs
+  anywhere, USOs while they fly over land.
+- Submarines carry the weapons of Terror From the Deep and hit only targets
+  under water, so never a UFO. Out of its world a craft just follows the target.
+- A USO over land cannot fire back.
+- A UFO shot down over land and a USO shot down over the sea leave a crash site.
+  In the other world the wreck is lost, but you still get about half of what
+  a mission there would bring.
+- Top speeds are 1.5 times higher, except the Avenger and Leviathan (original)
+  and the Hammerhead (4850).
+- Hulls: Skyranger 100, Interceptor 150, Lightning 800, Firestorm 1200, Avenger
+  500; Triton 120, Barracuda 160, Hammerhead 960, Manta 1250, Leviathan 400.
+- The attack mode matters: a cautious attack is less accurate and slower, but
+  the enemy hits you half as often; an aggressive one is faster and more
+  accurate, and so is the enemy.
+- The big enemy ships shoot further than most of your weapons, but every enemy
+  ship does only a fifth of the original damage.
+- Refuelling and rearming take half the time, a full repair at most a week.
+- The dogfight window shows the distance in kilometres and the damage of your
+  craft in per cent.</pre>
+<h3>E. MISSIONS ON LAND AND UNDER WATER</h3>
+<pre>- UFO's transports land on the ground and on the surface (ports, islands and
+  ships too), submarines only under water.
+- UFO's firearms and tanks work only on land, those of Terror From the Deep only
+  under water. Explosive grenades and flares of both games, the thermal tazer
+  and the drills work everywhere, the smoke grenade and stun rod only on land.
+- Aliens of Terror From the Deep that fight on the surface carry the matching
+  weapons of UFO.
+- Every soldier has two armours, one for land and one for under water. The game
+  puts on the right one.
+- Missions on land have the graphics and wording of UFO, missions under water
+  those of Terror From the Deep.</pre>
+<h3>F. SOLDIERS</h3>
+<pre>- Recruits have 6 points more in every skill except bravery. Skills grow half as
+  fast as in the original, but up to 150 (bravery to 100).
+- The new button Appearance on the soldier's card changes the sex, hairstyle,
+  colour of the hair and colour of the skin; the
+  eight faces of UFO and the eight of Terror From the Deep can be used
+  everywhere.
+- One soldier can belong to the crews of several craft; the one that leaves
+  first takes them.
+- The crew stands in the transport in a random order on every mission, so the
+  same soldier is not always first at the door. A layout you save is kept.</pre>
+<h3>G. BATTLES</h3>
+<pre>- No psionics and no molecular control at all, for you or for the aliens.
+- A stunned alien sleeps until the end of the mission.
+- Aliens use reaction fire only when a soldier moves, not when a soldier shoots,
+  throws or kneels. Your soldiers react as before.
+- Everybody walks and turns about three times faster on the screen.
+- Sectopods and Triscenes have half the armour. Lobstermen are twice as
+  sensitive to the weapons they resist.
+- After a UFO or USO is shot down, the aliens look for revenge less often: 2, 4,
+  6, 8 or 10 % by difficulty.</pre>
+<h3>H. RESEARCH AND SALVAGE</h3>
+<pre>- A thing you had once can be researched even after you sold it. The same holds
+  for live aliens, and an interrogation does not use the prisoner up.
+- Interrogations that would tell nothing new are not offered.
+- The dead ends in the research of Terror From the Deep are fixed (Aqua
+  Plastics, Ion Armour, Leviathan, T'leth).
+- One live alien leader is enough for the way to Cydonia. The Ufopaedia says
+  whom to capture.
+- Both kinds of ships give both kinds of material: elerium and alien alloys from
+  UFOs, zrbite and aqua plastics from USOs. Part of the fuel of the bigger ships
+  survives a crash.</pre>
+<h3>I. LOOK AND SOUND</h3>
+<pre>- One look of the screens and the Ufopaedia, in the colours of UFO.
+- Music alternates between the two games in every situation.
+- The Interceptor, Firestorm, Barracuda and Manta got their own models for base
+  defence missions.</pre>
+<h3>J. OPTIONS</h3>
+<pre>- The known add-ons of OpenXcom are rebuilt for this campaign as 21 optional
+  mods in Options - Mods, among them: missions always by day or by night, aliens
+  pick up weapons, smarter equipping, unlimited waypoints, fighters carry
+  soldiers, stronger high explosive, weapon slot for the Skyranger and Triton,
+  skill tags next to names.</pre></section>
+<section id="s4"><h2>4. GOOD TO KNOW</h2>
+<pre>- It is a long and busy campaign: two invasions mean about twice as many
+  missions. Watch both the land and the sea, because the score is common.
+- The texts are complete in English and Czech. In other languages the new texts
+  are in English.
+- Saved games of the original games, or of OpenXcom without this mod, are not
+  meant for this mod. Start a new campaign.
+- The installer was tested with one release of each game. If yours
+  differs, it says so and builds the mod anyway; if an important file is
+  missing, it stops and names it.
+- Other OXCE mods can be put into OpenXcom\user\mods, but they were not tested
+  with this one.
+- The mod needs the changed program in the package. It does not work in the
+  ordinary OXCE.</pre></section>
+<section id="s5"><h2>5. CREDITS AND LICENCES</h2>
+<pre>- OpenXcom: the OpenXcom developers, GPL-3.0, <a href="https://openxcom.org">https://openxcom.org</a>
+- OpenXcom Extended 8.7.1 (OXCE): Meridian, Yankes and contributors, GPL-3.0,
+  <a href="https://github.com/MeridianOXC/OpenXcom">https://github.com/MeridianOXC/OpenXcom</a>
+- The mod, its generator and the changes of the program: Hovnik, GPL-3.0.
+- UFO: Enemy Unknown and X-COM: Terror From the Deep: Mythos Games and
+  MicroProse. No file of these games is in the package.
+- Python, NumPy, Pillow, PyYAML and Shapely are used by the installer. All
+  licences are listed in LICENSES.txt.
+
+This is an unofficial build. Please do not report its problems to the authors
+of OpenXcom or OXCE.
+
+The complete source code of the changed program, with the changes against
+OXCE 8.7.1 as changes.patch, is here:
+<a href="https://hovnik81.github.io/XCOM_engine_source_1.0.zip">https://hovnik81.github.io/XCOM_engine_source_1.0.zip</a>
+The generator of the mod is in OpenXcom\_modtools as readable Python files.</pre></section>
+</div>
+</main>
+<footer><div class="wrap">
+<p>Unofficial fan modifications by Hovnik. The downloads contain no original game files: you need your own copy of
+each game. All games, names and trademarks belong to their respective owners.</p>
+<p class="prompt">C:\&gt; EXIT</p>
+</div></footer>
+</body>
+</html>
