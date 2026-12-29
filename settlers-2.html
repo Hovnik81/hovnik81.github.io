@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Settlers II - Empty garrisons patch (PC, DOS and Windows)</title>
+<meta name="description" content="This patch for The Settlers II (Blue Byte, 1996) lets you empty your military buildings completely: set an occupation slider in the Military window to zero and every soldier leaves, including the last one. It works with the GOG Gold Edition and the History Edition.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0b16'/%3E%3Crect x='2' y='2' width='28' height='28' fill='none' stroke='%23ff3ea5' stroke-width='2'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='20' font-weight='700' text-anchor='middle' fill='%233ee8ff'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html">Hovnik<span>/</span>mods<span class="cursor"></span></a>
+<nav><a href="index.html#how">How to install</a></nav>
+</div></header>
+<main class="wrap">
+<a class="back" href="index.html">&larr; All mods</a>
+<div class="game-top">
+<div class="game-info">
+<h1>The Settlers II</h1>
+<p class="sub">Empty garrisons patch (PC, DOS and Windows) &middot; Version 1.0 (December 2026) &middot; Author: Hovnik</p>
+<div class="tags"><span class="tag">Gold / History Edition</span><span class="tag">Blue Byte 1996</span><span class="tag">DOS</span><span class="tag">Windows</span></div>
+<div class="intro"><p>This patch for The Settlers II (Blue Byte, 1996) lets you empty your military buildings completely: set an occupation slider in the Military window to zero and every soldier leaves, including the last one. It works with the GOG Gold Edition and the History Edition. It contains only the differences from the original program, so you must own the original game.</p></div>
+<div class="download"><a class="btn" href="Settlers2_patch_1.0.zip" download>Download <small>18 KB, v1.0</small></a><div class="meta">Settlers2_patch_1.0.zip &middot; SHA-256 <code>7bcbc7c954eaf587f055b93db7d6bfbe5c8b95befd462efec6daedefc7f26be8</code></div></div>
+</div>
+<figure class="screen"><a class="shot" href="settlers-2.png"><img src="settlers-2.png" alt="Original: one soldier always stays. Patched: everyone leaves."></a><figcaption>What the patch does (illustration)</figcaption></figure>
+</div>
+<ul class="toc"><li><a href="#s1">Requirements</a></li><li><a href="#s2">Installation</a></li><li><a href="#s3">What the patch changes</a></li><li><a href="#s4">Credits</a></li><li><a href="#s5">Technical</a></li></ul>
+<div class="doc">
+<section id="s1"><h2>1. REQUIREMENTS</h2>
+<pre>One of these two versions of the game:
+- The Settlers II Gold Edition from GOG (DOS), the version whose S2.EXE
+  has 1,934,962 bytes (MD5 e94c2b1d56fbe76ca6e57001e6aba161).
+- The Settlers II History Edition from Ubisoft (Windows), the version
+  whose TS2.exe has 4,428,288 bytes
+  (MD5 1f6fded2958c37047ce081eee6a08c84).
+Windows: nothing else. Linux / macOS: Python 3.</pre></section>
+<section id="s2"><h2>2. INSTALLATION</h2>
+<pre>1) Close the game and unzip the patch anywhere (not into the game folder).
+2) Open the folder for your version: GOG_Gold or History_Edition.
+3) Run INSTALL_PATCH.bat in it and type the game folder - the one with
+   S2.EXE or TS2.exe (or drag the folder onto INSTALL_PATCH.bat with the
+   mouse).
+4) Start the game as usual.
+
+If Windows does not let the installer write to the game folder, run it
+from a command prompt started as administrator.
+
+Linux / macOS:
+      python3 patch.py /path/to/game
+
+Uninstall: UNINSTALL_PATCH.bat (or python3 patch.py /path/to/game --undo).
+The patch keeps the original program in the game folder, in the subfolder
+"backup_before_patch", and uninstalling puts it back. Running the patch
+again does no harm.
+
+If Ubisoft Connect verifies the game files, it may put the original
+TS2.exe back. In that case uninstall the patch and install it again.</pre></section>
+<section id="s3"><h2>3. WHAT THE PATCH CHANGES</h2>
+<h3>A. OCCUPATION SLIDERS</h3>
+<pre>- The three bottom sliders of the Military window set how many soldiers
+  stay in buildings inland, in the middle zone and at the border. In the
+  original game at least one soldier always stays, even at zero.
+- With the patch, zero means zero: all soldiers leave the buildings of
+  that zone, including the last one.
+- Each slider works on its own, so you can empty only the inland
+  buildings and keep the border manned.
+- Above zero the game works out the same numbers as the original.
+- Move the slider up again and the buildings ask for soldiers.</pre>
+<h3>B. GOOD TO KNOW</h3>
+<pre>- An empty building has no defenders: the first attacker takes it without
+  a fight, and a catapult hit destroys it.
+- When you capture a building in a zone set to zero, your soldier leaves
+  it again. Raise the border slider before you attack.
+- Soldiers leave only if the game finds a place to send them, such as a
+  storehouse or the headquarters.
+- A new military building still gets its first soldier, who then leaves.</pre>
+<h3>C. HOW IT WAS TESTED</h3>
+<pre>- The changed code was compared with the original in an emulator on
+  30,906 combinations of slider, building size and soldiers, for both
+  versions of the game.
+- It has not been tested in a long game yet. Keep a copy of your saved
+  games.</pre></section>
+<section id="s4"><h2>4. CREDITS</h2>
+<pre>- Original game: The Settlers II, Blue Byte (1996).
+- Game modifications: Hovnik.</pre></section>
+<section id="s5"><h2>5. TECHNICAL</h2>
+<pre>- Only the game program is changed: 39 bytes in S2.EXE (GOG) or 83 bytes
+  in TS2.exe (History Edition). Two rules are changed: "at least one
+  soldier is wanted" and "never send the last soldier away".
+- S2.EXE: 26 bytes at 0xBC903 and 15 bytes at 0xBC928.
+- TS2.exe: jumps at 0x84FD7 and 0x84FFB lead to new code at 0x2BAEB0, in
+  free space of the POLYTEX section (its size at 0x270 is adjusted).
+- The patches are in BPS format (data\S2.EXE.bps, data\TS2.exe.bps) and
+  work only with the original files (MD5 and CRC32 checks).
+- The .bps files also work in common tools (Floating IPS, Rom Patcher JS).</pre></section>
+</div>
+</main>
+<footer><div class="wrap">
+<p>Unofficial fan modifications by Hovnik. The downloads contain no original game files: you need your own copy of
+each game. All games, names and trademarks belong to their respective owners.</p>
+<p class="prompt">C:\&gt; EXIT</p>
+</div></footer>
+</body>
+</html>
