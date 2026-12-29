@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Railroad Tycoon II - Tunnels patch (PC, Windows)</title>
-<meta name="description" content="This patch adds tunnels to Railroad Tycoon II Platinum (PopTop Software, 1998): drag track across a mountain and the game offers to go through it. It also brings double-track bridges across the sea, widescreen resolutions, cheaper bridge and tunnel maintenance and a camera that follows a train.">
+<meta name="description" content="This patch adds tunnels to Railroad Tycoon II Platinum (PopTop Software, 1998): drag track across a mountain and the game offers to go through it. It also brings double-track bridges across the sea, widescreen resolutions, cheaper maintenance of bridges, tunnels and old engines and a camera that follows a train.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0b16'/%3E%3Crect x='2' y='2' width='28' height='28' fill='none' stroke='%23ff3ea5' stroke-width='2'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='20' font-weight='700' text-anchor='middle' fill='%233ee8ff'%3EH%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -18,10 +18,10 @@
 <div class="game-top">
 <div class="game-info">
 <h1>Railroad Tycoon II</h1>
-<p class="sub">Tunnels patch (PC, Windows) &middot; Version 1.0 (December 2026) &middot; Author: Hovnik</p>
+<p class="sub">Tunnels patch (PC, Windows) &middot; Version 1.1 (December 2026) &middot; Author: Hovnik</p>
 <div class="tags"><span class="tag">Platinum</span><span class="tag">PopTop Software 1998</span><span class="tag">Windows</span></div>
-<div class="intro"><p>This patch adds tunnels to Railroad Tycoon II Platinum (PopTop Software, 1998): drag track across a mountain and the game offers to go through it. It also brings double-track bridges across the sea, widescreen resolutions, cheaper bridge and tunnel maintenance and a camera that follows a train. It contains only the changes, not the game, so you must own the original game.</p></div>
-<div class="download"><a class="btn" href="RailroadTycoon2_patch_1.0.zip" download>Download <small>279 KB, v1.0</small></a><div class="meta">RailroadTycoon2_patch_1.0.zip &middot; SHA-256 <code>38ad228a29217eed094effd79d876d11d335eaf363c2d61c26593cfb73226151</code></div></div>
+<div class="intro"><p>This patch adds tunnels to Railroad Tycoon II Platinum (PopTop Software, 1998): drag track across a mountain and the game offers to go through it. It also brings double-track bridges across the sea, widescreen resolutions, cheaper maintenance of bridges, tunnels and old engines and a camera that follows a train. It contains only the changes, not the game, so you must own the original game.</p></div>
+<div class="download"><a class="btn" href="RailroadTycoon2_patch_1.1.zip" download>Download <small>280 KB, v1.1</small></a><div class="meta">RailroadTycoon2_patch_1.1.zip &middot; SHA-256 <code>f1aeb1543fee8518b9bb49d0c9abe2705a36da739504604bf445f9189858a178</code></div></div>
 </div>
 <figure class="screen"><a class="shot" href="railroad-tycoon-2.jpg"><img src="railroad-tycoon-2.jpg" alt="A double-track tunnel at Trieste, 1280x800"></a><figcaption>A double-track tunnel at Trieste, 1280x800</figcaption></figure>
 </div>
@@ -49,6 +49,10 @@ The installer is not digitally signed, so Windows may show "Windows
 protected your PC". "More info" and "Run anyway" continue. You can
 compare the SHA-256 of the download with the one on this page first.
 
+Upgrading from version 1.0: just install 1.1 over it. The previous file
+stays in the game folder as RT2_TUNEL_predchozi.EXE; you can delete it.
+Your saved games keep working.
+
 Uninstall: run RT2_tunely_patch.exe again and click Remove patch. The
 original game and your saved games stay.</pre></section>
 <section id="s3"><h2>3. WHAT THE PATCH CHANGES</h2>
@@ -71,6 +75,15 @@ Maintenance
   double track. The original game takes 0.5 % of the building price
   every month. Ordinary track costs the same as before. The change
   holds for your rivals too.
+- New in 1.1: maintenance of engines grows more slowly with age and has
+  a limit. Compared with a new engine:
+                        patch    original game
+      10 years          1.4x     2x
+      24 years          2.2x     3.8x
+      38 years          3x       6.4x
+      100 years         3x       25x
+  This holds for all engines, your rivals' too. New engines cost the same
+  to maintain as before. Prices, fuel and breakdowns have not changed.
 
 Screen
 - Widescreen and higher resolutions: in the game open Options, page
