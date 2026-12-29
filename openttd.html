@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenTTD - Diagonal tunnels and bridges</title>
+<meta name="description" content="This is a modified build of OpenTTD (JGR&#39;s Patch Pack 0.72.0), the open-source remake of Transport Tycoon Deluxe. Railway tunnels and bridges can also be built on diagonal track, side by side on every track, with signals, on rail, monorail and maglev.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a0b16'/%3E%3Crect x='2' y='2' width='28' height='28' fill='none' stroke='%23ff3ea5' stroke-width='2'/%3E%3Ctext x='16' y='23' font-family='monospace' font-size='20' font-weight='700' text-anchor='middle' fill='%233ee8ff'%3EH%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html">Hovnik<span>/</span>mods<span class="cursor"></span></a>
+<nav><a href="index.html#how">How to install</a></nav>
+</div></header>
+<main class="wrap">
+<a class="back" href="index.html">&larr; All mods</a>
+<div class="game-top">
+<div class="game-info">
+<h1>OpenTTD</h1>
+<p class="sub">Diagonal tunnels and bridges &middot; Version 1.0 (December 2026) &middot; Modifications: Hovnik</p>
+<div class="tags"><span class="tag">Transport Tycoon Deluxe 1995</span><span class="tag">Windows</span><span class="tag">GPL-2.0</span></div>
+<div class="intro"><p>This is a modified build of OpenTTD (JGR&#39;s Patch Pack 0.72.0), the open-source remake of Transport Tycoon Deluxe. Railway tunnels and bridges can also be built on diagonal track, side by side on every track, with signals, on rail, monorail and maglev.</p><p>It is a complete game with free graphics (OpenGFX) and its source code. No file of the original Transport Tycoon Deluxe is included or needed.</p></div>
+<div class="download"><a class="btn" href="OpenTTD_diagonal_mod_1.0.zip" download>Download <small>30.4 MB, v1.0</small></a><div class="meta">OpenTTD_diagonal_mod_1.0.zip &middot; SHA-256 <code>e50fdc6570b3d3d910f63c7f0efa99fa50da2f53bd0588fa4aee68aef33cdff9</code></div></div>
+</div>
+<figure class="screen"><a class="shot" href="openttd.jpg"><img src="openttd.jpg" alt="Diagonal tunnels and bridges side by side"></a><figcaption>Diagonal tunnels and bridges side by side</figcaption></figure>
+</div>
+<ul class="toc"><li><a href="#s1">Requirements</a></li><li><a href="#s2">Installation</a></li><li><a href="#s3">What is changed</a></li><li><a href="#s4">Good to know</a></li><li><a href="#s5">Credits and licences</a></li></ul>
+<div class="doc">
+<section id="s1"><h2>1. REQUIREMENTS</h2>
+<pre>- Windows 10 or 11, 64-bit.
+- Nothing else. An installed OpenTTD or JGRPP is not needed and is not
+  changed if you have one.</pre></section>
+<section id="s2"><h2>2. INSTALLATION</h2>
+<pre>1) Unzip the package.
+2) Put the OpenTTD folder anywhere, e.g. C:\GAMES\OpenTTD-diagonal. Do not
+   copy it over another OpenTTD: the program works only with its own files.
+3) Start openttd.exe.
+
+Settings, saved games and downloaded content are in Documents\OpenTTD, the
+same place other OpenTTD versions use, so your NewGRFs and saved games are
+there at once. To keep this build separate, create an empty file named
+openttd.cfg next to openttd.exe before the first start.
+
+Sounds and music: download OpenSFX and OpenMSX with "Check online content" in
+the main menu.
+
+Windows may warn about an unknown publisher, because the program is not
+signed.
+
+Uninstall: delete the folder.</pre></section>
+<section id="s3"><h2>3. WHAT IS CHANGED (compared with JGRPP 0.72.0)</h2>
+<h3>A. DIAGONAL RAILWAY TUNNELS</h3>
+<pre>- The tunnel tool also works on hillsides that run straight across or
+  straight up the screen. Point at the slope and click, as for any other
+  tunnel; the half of the tile under the cursor decides which track is used.
+- Tunnels can be built side by side on every track, without gaps.
+- The entrances are made from the tunnel graphics of the track type in use,
+  so they match the normal tunnels, including those of NewGRF track sets.</pre>
+<h3>B. DIAGONAL RAILWAY BRIDGES</h3>
+<pre>- With the bridge tool, drag straight across or straight up the screen, the
+  same way as when building track. The window with the bridge types opens as
+  usual.
+- All bridge types can be used, side by side on every track, without gaps.
+- On flat land the bridge starts with a ramp, on a slope with a foundation.
+  Both ends must be at the same height.
+- The bridges are drawn from the graphics of the normal bridges.</pre>
+<h3>C. TUNNELS WITH A DIAGONAL MIDDLE PART</h3>
+<pre>- Hold Ctrl with the railway, road or tramway tunnel tool: the entrances look
+  like the normal ones, but the tunnel between them runs diagonally, towards
+  the side of the tile the cursor is on.</pre>
+<h3>D. SIGNALS</h3>
+<pre>- Signals can be placed on diagonal tunnels and bridges as on the normal
+  ones, so several trains can follow each other inside.</pre>
+<h3>E. FOR AUTHORS OF AIS AND GAME SCRIPTS</h3>
+<pre>- New functions: BuildDiagonalTunnel, BuildHalfTileRailTunnel and
+  BuildTunnelSignals (AITunnel / GSTunnel) and BuildHalfTileRailBridge
+  (AIBridge / GSBridge).</pre></section>
+<section id="s4"><h2>4. GOOD TO KNOW</h2>
+<pre>- Roads and tramways have only the tunnels from part C, no diagonal bridges.
+- The limits for the length of tunnels and bridges and for the height of
+  bridges are the usual ones from the settings.
+- Saved games of JGRPP 0.72.0 can be loaded. A game with a diagonal tunnel or
+  bridge can be loaded only in this build; other versions refuse it.
+- Multiplayer: everybody needs this same build.</pre></section>
+<section id="s5"><h2>5. CREDITS AND LICENCES</h2>
+<pre>- OpenTTD: the OpenTTD team, GPL-2.0 (OpenTTD\COPYING.md, OpenTTD\CREDITS.md),
+  <a href="https://www.openttd.org">https://www.openttd.org</a>
+- JGR's Patch Pack: Jonathan G. Rennison and contributors, GPL-2.0,
+  <a href="https://github.com/JGRennison/OpenTTD-patches">https://github.com/JGRennison/OpenTTD-patches</a>
+- Modifications in this build: Hovnik, GPL-2.0.
+- OpenGFX 7.1: the OpenGFX team, GPL-2.0 (licence and readme inside
+  OpenTTD\baseset\4f474658-OpenGFX-7.1.tar),
+  <a href="https://github.com/OpenTTD/OpenGFX">https://github.com/OpenTTD/OpenGFX</a>
+- Libraries built into the program: OpenTTD\licenses and OpenTTD\README.md.
+
+This is an unofficial build. Please do not report its problems to the authors
+of OpenTTD or JGRPP.
+
+The complete source code is in source\OpenTTD_diagonal_source.zip, only the
+changes against JGRPP 0.72.0 are in source\changes.patch. To build it, follow
+COMPILING.md in the source code. To use just the changes, run this in the
+folder with the source code of JGRPP 0.72.0:
+      git apply --whitespace=nowarn changes.patch</pre></section>
+</div>
+</main>
+<footer><div class="wrap">
+<p>Unofficial fan modifications by Hovnik. The downloads contain no original game files: you need your own copy of
+each game. All games, names and trademarks belong to their respective owners.</p>
+<p class="prompt">C:\&gt; EXIT</p>
+</div></footer>
+</body>
+</html>
